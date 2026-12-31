@@ -1,0 +1,18 @@
+{
+  "what": "Tells that reactions have arrived",
+  "seen": null,
+  "request": {
+    "method": "POST",
+    "service": "reaction",
+    "path": "/api/message/react_delivered",
+    "params": {
+      "msg_ids": [
+        "1000000000000000012"
+      ],
+      "imei": "<text 69>"
+    }
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}

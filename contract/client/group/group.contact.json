@@ -1,0 +1,20 @@
+{
+  "what": "Sends the card of an official account to a group",
+  "seen": null,
+  "request": {
+    "method": "POST",
+    "service": "group",
+    "path": "/api/group/contact",
+    "params": {
+      "grid": "1000000000000000200",
+      "visibility": 0,
+      "qrCodeUrl": "https://x.zdn.vn/x.jpg",
+      "oaShortLink": "https://x.zalo.me/x",
+      "clientId": 1700000000123,
+      "contactId": "1000000000000000012"
+    }
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "what": "This session was opened somewhere else",
+  "seen": "2026-12-27",
+  "code": [
+    "crates/im-chat/src/realtime.rs"
+  ],
+  "request": {
+    "cmd": 3000,
+    "sub": 0
+  },
+  "received": {
+    "data": {
+      "err": -1,
+      "message": "<text 20>"
+    },
+    "error_code": 0,
+    "error_message": ""
+  },
+  "notes": [
+    "Comes when the same session (the same `imei`) connects twice; the server then closes the older connection. With Semlz this only happens with a copy of the data folder."
+  ]
+}

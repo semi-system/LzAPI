@@ -1,0 +1,18 @@
+{
+  "what": "Groups in which something was missed",
+  "seen": null,
+  "request": {
+    "method": "GET",
+    "service": "conversation",
+    "path": "/api/conv/cm/grOfl",
+    "params": {
+      "queueInfo": {},
+      "lastActId": "1000000000000000012",
+      "lastMsgId": "1000000000000000012"
+    }
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried.",
+    "What `queueInfo` looks like was not seen."
+  ]
+}

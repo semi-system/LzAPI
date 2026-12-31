@@ -1,0 +1,19 @@
+{
+  "what": "Whether a page is known to be dangerous",
+  "seen": "2026-12-28",
+  "request": {
+    "method": "POST",
+    "params": {
+      "url": "https://example.com/x"
+    },
+    "path": "/api/message/scanurl",
+    "service": "file"
+  },
+  "response": {
+    "isSafe": true
+  },
+  "notes": [
+    "Only `isSafe` true was seen. The service learns the address.",
+    "It also says so of the pages that Google has for trying out such warnings (malware, phishing, unwanted programs), so Semlz does not rely on it. What is no address gets code 114."
+  ]
+}

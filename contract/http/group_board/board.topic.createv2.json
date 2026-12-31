@@ -1,0 +1,40 @@
+{
+  "what": "Writes a note for a group, or a reminder, or pins a message",
+  "seen": "2026-12-27",
+  "request": {
+    "method": "POST",
+    "params": {
+      "color": -10000078,
+      "duration": -1,
+      "emoji": "",
+      "grid": "1000000000000000068",
+      "imei": "<text 69>",
+      "params": "{\"title\":\"<text 17>\"}",
+      "pinAct": 0,
+      "repeat": 0,
+      "src": 1,
+      "startTime": -1,
+      "type": 0
+    },
+    "path": "/api/board/topic/createv2",
+    "service": "group_board"
+  },
+  "response": {
+    "color": -10000078,
+    "createTime": 1700000000079,
+    "creatorId": "100000000000000067",
+    "duration": -1,
+    "editTime": 1700000000079,
+    "editorId": "100000000000000067",
+    "emoji": "",
+    "id": "1000000080",
+    "params": "{\"title\":\"<text 17>\"}",
+    "repeat": 0,
+    "startTime": -1,
+    "type": 0
+  },
+  "notes": [
+    "A note has the `startTime` -1. The `title` is inside `params`, which is JSON as text.",
+    "With `type` 2 and `pinAct` 1 it pins a message. `params` is then as in [friendboard.create](../friend_board/friendboard.create.json)."
+  ]
+}

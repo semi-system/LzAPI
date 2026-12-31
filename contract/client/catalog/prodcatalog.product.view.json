@@ -1,0 +1,15 @@
+{
+  "what": "One product",
+  "seen": null,
+  "request": {
+    "method": "POST",
+    "service": "catalog",
+    "path": "/api/prodcatalog/product/view",
+    "params": {
+      "product_id": "1000000000000000012"
+    }
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}

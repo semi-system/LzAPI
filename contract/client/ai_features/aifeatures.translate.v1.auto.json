@@ -1,0 +1,29 @@
+{
+  "what": "Translates several messages at once",
+  "seen": null,
+  "request": {
+    "method": "POST",
+    "service": "ai_features",
+    "path": "/api/aifeatures/translate/v1/auto",
+    "params": {
+      "reqId": "pcw_1",
+      "threadId": "1000000000000000012",
+      "type": 0,
+      "srcLang": "en",
+      "desLang": "vi",
+      "msgs": [
+        {
+          "text": "<text 12>",
+          "metadata": {
+            "cmi": "1700000000123",
+            "gmi": "1000000000000000012"
+          }
+        }
+      ]
+    }
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried.",
+    "At most 50. The result comes over the socket as `translate_incoming_resp`."
+  ]
+}

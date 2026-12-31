@@ -1,0 +1,21 @@
+{
+  "what": "Silences a conversation, or no longer",
+  "seen": "2026-12-27",
+  "request": {
+    "service": "profile",
+    "method": "POST",
+    "path": "/api/social/profile/setmute",
+    "params": {
+      "toid": "1000000000000000012",
+      "duration": -1,
+      "action": 1,
+      "startTime": 1700000001,
+      "muteType": 1,
+      "imei": "<text 69>"
+    }
+  },
+  "response": "",
+  "notes": [
+    "`action`: 1 silences, 3 ends it. `muteType`: 1 one person, 2 group (never called for one). `duration` is in seconds, -1 for ever; `startTime` is in seconds."
+  ]
+}

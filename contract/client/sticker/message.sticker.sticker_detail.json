@@ -1,0 +1,18 @@
+{
+  "what": "Stickers by their ids",
+  "seen": null,
+  "request": {
+    "method": "GET",
+    "service": "sticker",
+    "path": "/api/message/sticker/sticker_detail",
+    "params": {
+      "sid": [
+        10469
+      ]
+    }
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried.",
+    "The type of `sid` was not seen."
+  ]
+}

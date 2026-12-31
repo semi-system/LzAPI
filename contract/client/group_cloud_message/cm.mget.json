@@ -1,0 +1,17 @@
+{
+  "what": "The latest messages of several groups",
+  "seen": null,
+  "request": {
+    "method": "GET",
+    "service": "group_cloud_message",
+    "path": "/api/cm/mget",
+    "params": {
+      "groupIds": [
+        "1000000000000000200"
+      ]
+    }
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}

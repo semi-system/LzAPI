@@ -1,0 +1,25 @@
+{
+  "what": "Archived conversations",
+  "seen": "2026-12-27",
+  "request": {
+    "method": "GET",
+    "params": {
+      "imei": "<text 69>",
+      "version": 1
+    },
+    "path": "/api/archivedchat/list",
+    "service": "label"
+  },
+  "response": {
+    "items": [
+      {
+        "id": "1000000000000000075",
+        "type": 0
+      }
+    ],
+    "version": 1700000000081
+  },
+  "notes": [
+    "`type`: 0 is one person; no group was seen yet."
+  ]
+}

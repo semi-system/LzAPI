@@ -1,0 +1,13 @@
+{
+  "what": "The encrypted groups",
+  "seen": null,
+  "request": {
+    "method": "GET",
+    "service": "group",
+    "path": "/api/group/getlg/e2ee",
+    "params": null
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}

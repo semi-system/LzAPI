@@ -1,0 +1,32 @@
+{
+  "what": "Uploads a file for a group",
+  "seen": "2026-12-27",
+  "request": {
+    "method": "POST",
+    "params": {
+      "chunkId": 1,
+      "clientId": 1700000000398,
+      "fileName": "<text 11>",
+      "grid": "1000000000000000204",
+      "imei": "<text 69>",
+      "isE2EE": 0,
+      "jxl": 0,
+      "totalChunk": 1,
+      "totalSize": 24
+    },
+    "path": "/api/group/asyncfile/upload",
+    "query": {
+      "type": 11
+    },
+    "service": "file"
+  },
+  "response": {
+    "chunkId": 1,
+    "clientFileId": 1700000000398,
+    "fileId": "100000000399",
+    "finished": 1
+  },
+  "notes": [
+    "`type=11` for groups."
+  ]
+}

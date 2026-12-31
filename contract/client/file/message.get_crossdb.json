@@ -1,0 +1,16 @@
+{
+  "what": "Asks for a database from another computer",
+  "seen": null,
+  "request": {
+    "method": "GET",
+    "service": "file",
+    "path": "/api/message/get_crossdb",
+    "params": {
+      "pc_name": "PC",
+      "sync_session": "<text 12>"
+    }
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}

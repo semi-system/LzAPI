@@ -1,0 +1,16 @@
+{
+  "what": "Lets people join a group again",
+  "seen": "2026-12-28",
+  "request": {
+    "service": "group",
+    "method": "GET",
+    "path": "/api/group/blockedmems/remove",
+    "params": {
+      "grid": "1000000000000000002",
+      "members": [
+        "1000000000000000012"
+      ]
+    }
+  },
+  "response": ""
+}

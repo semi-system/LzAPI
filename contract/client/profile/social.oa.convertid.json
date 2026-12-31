@@ -1,0 +1,17 @@
+{
+  "what": "Turns the ids of official accounts",
+  "seen": null,
+  "request": {
+    "method": "GET",
+    "service": "profile",
+    "path": "/api/social/oa/convertid",
+    "params": {
+      "oa_ids": [
+        "1000000000000000012"
+      ]
+    }
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "what": "The latest pictures of a group",
+  "seen": null,
+  "request": {
+    "method": "POST",
+    "service": "media_store",
+    "path": "/api/mediastore/preview",
+    "params": {
+      "limit": 50,
+      "group_id": "1000000000000000200",
+      "imei": "<text 69>"
+    },
+    "inQuery": true
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "what": "Asks for a new address of a file whose old one has run out",
+  "seen": null,
+  "request": {
+    "method": "POST",
+    "service": "file",
+    "path": "/api/message/renewlink",
+    "params": {
+      "toId": "1000000000000000012",
+      "msgType": 2,
+      "msgInfo": "{}",
+      "clientId": "1700000000123",
+      "imei": "<text 69>",
+      "isGroup": 0
+    }
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried.",
+    "`msgInfo` is JSON as text with the old addresses, `isE2EE` and `isOriginal`."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "what": "Ends the reminder about looking up phone numbers",
+  "seen": null,
+  "request": {
+    "method": "POST",
+    "service": "profile",
+    "path": "/api/social/profile/biz-off-remind",
+    "params": {
+      "uid": "1000000000000000012"
+    }
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "what": "Deletes messages of an encrypted group",
+  "seen": null,
+  "request": {
+    "method": "POST",
+    "service": "group_e2e",
+    "path": "/api/e2ee/pc/group/deleteMsg",
+    "params": {
+      "grid": "1000000000000000200",
+      "cliMsgId": 1700000000123,
+      "msgs": [
+        {
+          "cliMsgId": 1700000000123,
+          "destId": "1000000000000000200",
+          "globalMsgId": 1000000000000,
+          "ownerId": "1000000000000000012"
+        }
+      ],
+      "onlyMe": 1
+    },
+    "irreversible": true
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}

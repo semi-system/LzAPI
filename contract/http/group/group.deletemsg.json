@@ -1,0 +1,26 @@
+{
+  "what": "Deletes messages of a group on our side",
+  "seen": null,
+  "request": {
+    "method": "POST",
+    "params": {
+      "cliMsgId": 6,
+      "grid": "7",
+      "msgs": [
+        {
+          "cliMsgId": 1001,
+          "destId": "7",
+          "globalMsgId": 1002,
+          "ownerId": "1000003"
+        }
+      ],
+      "onlyMe": 1
+    },
+    "path": "/api/group/deletemsg",
+    "service": "group"
+  },
+  "notes": [
+    "The request is what Semlz sends to the fake server; there is no real answer yet.",
+    "Short conversation ids (`7`) belong to the fake server."
+  ]
+}

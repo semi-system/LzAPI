@@ -1,0 +1,71 @@
+{
+  "what": "The first frame: the connection's key and its queues",
+  "seen": "2026-12-27",
+  "code": [
+    "crates/im-chat/src/realtime.rs"
+  ],
+  "request": {
+    "cmd": 1,
+    "sub": 1
+  },
+  "received": {
+    "data": {
+      "bk_cmds": {
+        "510_1": "<text 5>",
+        "511_1": "<text 5>",
+        "603_1": "<text 5>",
+        "610_1": "<text 5>",
+        "611_1": "<text 5>"
+      },
+      "ctrl_qCmds": [
+        {
+          "cmd": 610,
+          "queueName": "<text 5>",
+          "subCmd": 1
+        },
+        {
+          "cmd": 611,
+          "queueName": "<text 5>",
+          "subCmd": 1
+        },
+        {
+          "cmd": 603,
+          "queueName": "<text 5>",
+          "subCmd": 1
+        }
+      ],
+      "qCmds": [
+        {
+          "cmd": 513,
+          "queueName": "<text 5>",
+          "subCmd": 0
+        },
+        {
+          "cmd": 516,
+          "queueName": "<text 5>",
+          "subCmd": 0
+        },
+        {
+          "cmd": 518,
+          "queueName": "<text 5>",
+          "subCmd": 0
+        },
+        {
+          "cmd": 510,
+          "queueName": "<text 5>",
+          "subCmd": 1
+        },
+        {
+          "cmd": 511,
+          "queueName": "<text 5>",
+          "subCmd": 1
+        }
+      ]
+    },
+    "error_code": 0,
+    "error_message": ""
+  },
+  "notes": [
+    "The decoder has already taken out `key`. Only pull the listed queues."
+  ]
+}

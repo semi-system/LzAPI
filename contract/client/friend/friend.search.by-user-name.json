@@ -1,0 +1,17 @@
+{
+  "what": "Finds a person by the user name",
+  "seen": null,
+  "request": {
+    "method": "GET",
+    "service": "friend",
+    "path": "/api/friend/search/by-user-name",
+    "params": {
+      "user_name": "<text 8>",
+      "avatar_size": 240
+    }
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried.",
+    "Answered with 216, nobody, in every trial on 2026-12-28."
+  ]
+}

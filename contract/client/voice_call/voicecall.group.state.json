@@ -1,0 +1,17 @@
+{
+  "what": "How a call of a group stands",
+  "seen": null,
+  "request": {
+    "method": "GET",
+    "service": "voice_call",
+    "path": "/api/voicecall/group/state",
+    "params": {
+      "callId": 100000002,
+      "hostCall": 100000001,
+      "callType": 0
+    }
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}

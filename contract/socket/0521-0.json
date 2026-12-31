@@ -1,0 +1,14 @@
+{
+  "what": "New messages of groups",
+  "seen": null,
+  "code": [
+    "crates/im-chat/src/realtime.rs"
+  ],
+  "request": {
+    "cmd": 521,
+    "sub": 0
+  },
+  "notes": [
+    "They are in `data.groupMsgs`, each as in 0511-1. No real frame was recorded yet."
+  ]
+}

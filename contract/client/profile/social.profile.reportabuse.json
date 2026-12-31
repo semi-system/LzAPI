@@ -1,0 +1,24 @@
+{
+  "what": "Reports a person",
+  "seen": null,
+  "request": {
+    "method": "POST",
+    "service": "profile",
+    "path": "/api/social/profile/reportabuse",
+    "params": {
+      "idTo": "1000000000000000012",
+      "objId": "person.profile",
+      "reason": 1,
+      "content": "<text 12>",
+      "imei": "<text 69>"
+    },
+    "irreversible": true,
+    "optional": [
+      "content"
+    ]
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried.",
+    "The names of the fields are those of other clients. In this one only `imei` was seen."
+  ]
+}

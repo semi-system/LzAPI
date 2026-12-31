@@ -1,0 +1,17 @@
+{
+  "what": "Whether a person can still join a community",
+  "seen": null,
+  "request": {
+    "method": "GET",
+    "service": "group",
+    "path": "/api/group/quota/members-comm",
+    "params": {
+      "language": "vi",
+      "grId": "1000000000000000200",
+      "uid": "1000000000000000012"
+    }
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}

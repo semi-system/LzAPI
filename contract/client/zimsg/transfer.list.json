@@ -1,0 +1,17 @@
+{
+  "what": "The bank accounts that we have saved",
+  "seen": null,
+  "request": {
+    "method": "GET",
+    "service": "zimsg",
+    "path": "/api/transfer/list",
+    "params": {
+      "page": 0,
+      "limit": 10
+    }
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried.",
+    "Pages count from 0."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "what": "Messages that were marked as important",
+  "seen": null,
+  "request": {
+    "method": "GET",
+    "service": "chat",
+    "path": "/api/message/fetchImportant",
+    "params": {
+      "limit": 50,
+      "uid": "1000000000000000012",
+      "newestId": "1000000000000000012",
+      "lastId": "1000000000000000012"
+    },
+    "optional": [
+      "newestId",
+      "lastId"
+    ]
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried.",
+    "One of `newestId` and `lastId` has to be there. A trial without them on 2026-12-28 was refused with 114."
+  ]
+}

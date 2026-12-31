@@ -1,0 +1,16 @@
+{
+  "what": "Changes a catalogue",
+  "seen": null,
+  "request": {
+    "method": "POST",
+    "service": "catalog",
+    "path": "/api/prodcatalog/catalog/update",
+    "params": {
+      "catalog_id": "1000000000000000012",
+      "catalog_name": "<text 12>"
+    }
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}

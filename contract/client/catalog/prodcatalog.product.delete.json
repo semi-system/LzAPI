@@ -1,0 +1,17 @@
+{
+  "what": "Removes a product",
+  "seen": null,
+  "request": {
+    "method": "POST",
+    "service": "catalog",
+    "path": "/api/prodcatalog/product/delete",
+    "params": {
+      "product_id": "1000000000000000012",
+      "catalog_id": "1000000000000000012"
+    },
+    "irreversible": true
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "what": "Finds stickers by words",
+  "seen": "2026-12-27",
+  "code": [
+    "crates/im-chat/src/stickers.rs"
+  ],
+  "request": {
+    "method": "GET",
+    "params": {
+      "imei": "<text 69>",
+      "keyword": "<text 3>"
+    },
+    "path": "/api/message/sticker/search",
+    "service": "sticker"
+  },
+  "response": [
+    {
+      "cate_id": 10451,
+      "sticker_id": 100452,
+      "type": 7
+    }
+  ]
+}

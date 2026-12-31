@@ -1,0 +1,22 @@
+{
+  "what": "Pinned conversations",
+  "seen": "2026-12-27",
+  "request": {
+    "method": "GET",
+    "params": {
+      "imei": "<text 69>"
+    },
+    "path": "/api/pinconvers/list",
+    "service": "conversation"
+  },
+  "response": {
+    "conversations": [
+      "u1000000000000000012"
+    ],
+    "otherTabConvs": [],
+    "version": 1700000000068
+  },
+  "notes": [
+    "Prefix of the id: `u` for one person, `g` for a group."
+  ]
+}

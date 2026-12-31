@@ -1,0 +1,19 @@
+{
+  "what": "Sends the card of an official account",
+  "seen": null,
+  "request": {
+    "method": "POST",
+    "service": "chat",
+    "path": "/api/message/contact",
+    "params": {
+      "toId": "1000000000000000012",
+      "qrCodeUrl": "https://x.zdn.vn/x.jpg",
+      "oaShortLink": "https://x.zalo.me/x",
+      "clientId": 1700000000123,
+      "contactId": "1000000000000000012"
+    }
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "what": "Changes the language of the account",
+  "seen": null,
+  "request": {
+    "method": "GET",
+    "service": "profile",
+    "path": "/api/social/profile/updatelang",
+    "params": {
+      "language": "VI"
+    }
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried.",
+    "`VI` or `EN`."
+  ]
+}

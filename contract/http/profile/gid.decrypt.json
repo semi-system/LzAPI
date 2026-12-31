@@ -1,0 +1,21 @@
+{
+  "what": "Turns ids that the phone uses back into the usual ones",
+  "seen": "2026-12-27",
+  "request": {
+    "service": "profile",
+    "method": "GET",
+    "path": "/api/gid/decrypt",
+    "params": {
+      "globalUids": "[\"<text 32>\"]"
+    }
+  },
+  "response": {
+    "data": {
+      "<text 32>": "1000000000000000012"
+    }
+  },
+  "notes": [
+    "The answer has another `data` inside.",
+    "Up to 50 at a time."
+  ]
+}

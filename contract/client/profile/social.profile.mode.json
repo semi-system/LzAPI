@@ -1,0 +1,16 @@
+{
+  "what": "Changes the mode of the account",
+  "seen": null,
+  "request": {
+    "method": "GET",
+    "service": "profile",
+    "path": "/api/social/profile/mode",
+    "params": {
+      "mode": 0
+    }
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried.",
+    "What the modes are was not seen."
+  ]
+}

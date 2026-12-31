@@ -1,0 +1,21 @@
+{
+  "what": "Which people have changed",
+  "seen": null,
+  "request": {
+    "method": "POST",
+    "service": "profile",
+    "path": "/api/social/friend/verify",
+    "params": {
+      "phonebook_version": 0,
+      "friend_pversion_map": [
+        "1000000000000000012_0"
+      ],
+      "avatar_size": 120,
+      "language": "vi",
+      "imei": "<text 69>"
+    }
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}

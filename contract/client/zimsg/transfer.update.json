@@ -1,0 +1,19 @@
+{
+  "what": "Changes a saved bank account",
+  "seen": null,
+  "request": {
+    "method": "POST",
+    "service": "zimsg",
+    "path": "/api/transfer/update",
+    "params": {
+      "account_id": 1,
+      "bin": 970436,
+      "bank_number": "0123456789",
+      "holder_name": "<text 12>",
+      "language": "vi"
+    }
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}

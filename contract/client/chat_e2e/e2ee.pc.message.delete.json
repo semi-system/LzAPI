@@ -1,0 +1,28 @@
+{
+  "what": "Deletes messages of an encrypted conversation",
+  "seen": null,
+  "request": {
+    "method": "POST",
+    "service": "chat_e2e",
+    "path": "/api/e2ee/pc/message/delete",
+    "params": {
+      "toid": "1000000000000000012",
+      "cliMsgId": 1700000000123,
+      "msgs": [
+        {
+          "cliMsgId": 1700000000123,
+          "destId": "1000000000000000012",
+          "globalMsgId": 1000000000000,
+          "ownerId": "1000000000000000012"
+        }
+      ],
+      "onlyMe": 1,
+      "imei": "<text 69>",
+      "destType": 3
+    },
+    "irreversible": true
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}

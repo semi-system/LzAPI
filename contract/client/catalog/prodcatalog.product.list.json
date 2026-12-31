@@ -1,0 +1,20 @@
+{
+  "what": "The products of a catalogue",
+  "seen": null,
+  "request": {
+    "method": "POST",
+    "service": "catalog",
+    "path": "/api/prodcatalog/product/list",
+    "params": {
+      "catalog_id": "1000000000000000012",
+      "limit": 100,
+      "version_catalog": 0,
+      "last_product_id": "-1",
+      "page": 0
+    }
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried.",
+    "Pages count from 0. The answer has `items`, `has_more` and `version`. The next page wants the `product_id` of the first item of the one before."
+  ]
+}

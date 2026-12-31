@@ -1,0 +1,15 @@
+{
+  "what": "Switches the catalogues of a business on or off",
+  "seen": null,
+  "request": {
+    "method": "POST",
+    "service": "catalog",
+    "path": "/api/prodcatalog/catalog/register",
+    "params": {
+      "enable": 1
+    }
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}

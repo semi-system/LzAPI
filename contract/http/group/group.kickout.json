@@ -1,0 +1,19 @@
+{
+  "what": "Removes people from a group",
+  "seen": "2026-12-28",
+  "request": {
+    "method": "POST",
+    "params": {
+      "grid": "1000000000000000095",
+      "members": [
+        "1000000000000000012"
+      ],
+      "imei": "<text 69>"
+    },
+    "path": "/api/group/kickout",
+    "service": "group"
+  },
+  "response": {
+    "errorMembers": []
+  }
+}

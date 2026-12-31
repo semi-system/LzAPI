@@ -1,0 +1,19 @@
+{
+  "what": "Pins or unpins a conversation",
+  "seen": "2026-12-27",
+  "request": {
+    "service": "conversation",
+    "method": "POST",
+    "path": "/api/pinconvers/updatev2",
+    "params": {
+      "actionType": 1,
+      "conversations": [
+        "u1000000000000000012"
+      ]
+    }
+  },
+  "response": "",
+  "notes": [
+    "`actionType`: 1 pins, 2 unpins. Groups have the prefix `g` (never called for one)."
+  ]
+}

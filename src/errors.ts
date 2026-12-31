@@ -27,6 +27,7 @@ export interface ErrorDetails {
   serverCode?: number;
   serverMessage?: string;
   retryAfterMs?: number;
+  httpStatus?: number;
   cause?: unknown;
 }
 
@@ -36,6 +37,8 @@ export class ZaloError extends Error {
   readonly serverCode: number | undefined;
   readonly serverMessage: string | undefined;
   readonly retryAfterMs: number | undefined;
+  /** If the answer was no success of HTTP. */
+  readonly httpStatus: number | undefined;
 
   constructor(code: ErrorCode, message: string, details: ErrorDetails = {}) {
     super(message, details.cause === undefined ? undefined : { cause: details.cause });
@@ -44,6 +47,7 @@ export class ZaloError extends Error {
     this.serverCode = details.serverCode;
     this.serverMessage = details.serverMessage;
     this.retryAfterMs = details.retryAfterMs;
+    this.httpStatus = details.httpStatus;
   }
 }
 

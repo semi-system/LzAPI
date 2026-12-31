@@ -1,0 +1,16 @@
+{
+  "what": "The latest pictures among one's own notes",
+  "seen": null,
+  "request": {
+    "method": "POST",
+    "service": "media_store_send2me",
+    "path": "/api/media/oneone/preview",
+    "params": {
+      "limit": 50
+    },
+    "inQuery": true
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}

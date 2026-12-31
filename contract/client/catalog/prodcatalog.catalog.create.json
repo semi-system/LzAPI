@@ -1,0 +1,20 @@
+{
+  "what": "Adds a catalogue",
+  "seen": null,
+  "request": {
+    "method": "POST",
+    "service": "catalog",
+    "path": "/api/prodcatalog/catalog/create",
+    "params": {
+      "catalog_name": "<text 12>",
+      "catalog_photo": ""
+    },
+    "optional": [
+      "catalog_photo"
+    ]
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried.",
+    "The answer has `item` and `version_ls_catalog`."
+  ]
+}

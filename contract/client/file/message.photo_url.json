@@ -1,0 +1,23 @@
+{
+  "what": "Sends a picture that is at an address",
+  "seen": null,
+  "request": {
+    "method": "POST",
+    "service": "file",
+    "path": "/api/message/photo_url",
+    "params": {
+      "clientId": "1700000000123",
+      "title": "",
+      "oriUrl": "https://x.zdn.vn/x.jpg",
+      "thumbUrl": "https://x.zdn.vn/x.jpg",
+      "hdUrl": "https://x.zdn.vn/x.jpg",
+      "width": 900,
+      "height": 600,
+      "properties": "{}",
+      "toId": "1000000000000000012"
+    }
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}

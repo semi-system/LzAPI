@@ -1,0 +1,21 @@
+{
+  "what": "The names that we gave to friends, in pages",
+  "seen": null,
+  "request": {
+    "method": "GET",
+    "service": "alias",
+    "path": "/api/alias/list/v2",
+    "params": {
+      "page": 1,
+      "count": 20,
+      "src": -1,
+      "imei": "<text 69>"
+    },
+    "optional": [
+      "src"
+    ]
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}

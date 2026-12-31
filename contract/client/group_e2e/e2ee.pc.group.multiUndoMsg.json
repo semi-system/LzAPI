@@ -1,0 +1,22 @@
+{
+  "what": "Takes back several messages of an encrypted group",
+  "seen": null,
+  "request": {
+    "method": "POST",
+    "service": "group_e2e",
+    "path": "/api/e2ee/pc/group/multiUndoMsg",
+    "params": {
+      "grid": "1000000000000000200",
+      "msgs": [
+        {
+          "cliMsgId": 1700000000123,
+          "cliMsgIdUndo": 1700000000123,
+          "globalMsgId": 1000000000000
+        }
+      ]
+    }
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}

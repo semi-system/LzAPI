@@ -1,0 +1,13 @@
+{
+  "what": "Stickers that the service suggests",
+  "seen": null,
+  "request": {
+    "method": "GET",
+    "service": "sticker",
+    "path": "/api/message/sticker/recommended",
+    "params": null
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "what": "Which conversations are translated by themselves",
+  "seen": null,
+  "request": {
+    "method": "GET",
+    "service": "ai_features",
+    "path": "/api/aifeatures/translate/v1/setting",
+    "params": {}
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}

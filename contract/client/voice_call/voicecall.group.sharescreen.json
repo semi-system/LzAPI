@@ -1,0 +1,21 @@
+{
+  "what": "Tells that we show our screen",
+  "seen": null,
+  "request": {
+    "method": "GET",
+    "service": "voice_call",
+    "path": "/api/voicecall/group/sharescreen",
+    "params": {
+      "userId": 100000004,
+      "callId": 100000002,
+      "hostCall": 100000001,
+      "status": 1,
+      "audiostate": 0,
+      "videostate": 1,
+      "data": ""
+    }
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}

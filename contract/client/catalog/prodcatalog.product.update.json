@@ -1,0 +1,24 @@
+{
+  "what": "Changes a product",
+  "seen": null,
+  "request": {
+    "method": "POST",
+    "service": "catalog",
+    "path": "/api/prodcatalog/product/update",
+    "params": {
+      "product_name": "<text 12>",
+      "price": "1000",
+      "description": "<text 12>",
+      "product_photos": [
+        "https://x.zdn.vn/x.jpg"
+      ],
+      "catalog_id": "1000000000000000012",
+      "currency_unit": "₫",
+      "product_id": "1000000000000000012",
+      "create_time": 1700000000123
+    }
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}

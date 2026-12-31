@@ -1,0 +1,22 @@
+{
+  "what": "Changes what was searched for lately",
+  "seen": null,
+  "request": {
+    "method": "POST",
+    "service": "recent_search",
+    "path": "/api/recentsearch/update",
+    "params": {
+      "list_recent": [
+        "1000000000000000012"
+      ],
+      "version": 1,
+      "list_keyword": [
+        "<text 5>"
+      ],
+      "imei": "<text 69>"
+    }
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "what": "Pictures, files and links that were sent to a group",
+  "seen": null,
+  "request": {
+    "method": "GET",
+    "service": "media_store",
+    "path": "/api/mediastore/list",
+    "params": {
+      "media_type": 1,
+      "group_id": "1000000000000000200",
+      "imei": "<text 69>",
+      "limit": 50,
+      "last_id": "1000000000000000012",
+      "lastFetchId": 1
+    },
+    "optional": [
+      "limit",
+      "last_id",
+      "lastFetchId"
+    ]
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}

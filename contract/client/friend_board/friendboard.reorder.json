@@ -1,0 +1,25 @@
+{
+  "what": "Changes the order of what two people have pinned",
+  "seen": null,
+  "request": {
+    "method": "GET",
+    "service": "friend_board",
+    "path": "/api/friendboard/reorder",
+    "params": {
+      "conversationId": "1000000000000000012",
+      "topics": [
+        {
+          "topicId": "1000000070",
+          "topicType": 2
+        }
+      ],
+      "version": 1700000000123,
+      "imei": "<text 69>",
+      "lang": "vi"
+    }
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried.",
+    "Only the address was seen. The fields and the method are those of `friendboard.multi_unpin`."
+  ]
+}

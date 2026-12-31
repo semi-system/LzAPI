@@ -1,0 +1,25 @@
+{
+  "what": "Requests by others, and suggested friends",
+  "seen": "2026-12-27",
+  "request": {
+    "method": "GET",
+    "params": {
+      "imei": "<text 69>"
+    },
+    "path": "/api/friend/recommendsv2/list",
+    "service": "friend"
+  },
+  "response": {
+    "collapseMsgListConfig": {
+      "collapseId": 0,
+      "collapseXItem": 7,
+      "collapseYItem": 7
+    },
+    "expiredDuration": 10011,
+    "recommItems": []
+  },
+  "notes": [
+    "The list was empty when recorded.",
+    "`recommType` 2 is a request to us, with the words in `recommInfo.message`. The others are suggestions."
+  ]
+}

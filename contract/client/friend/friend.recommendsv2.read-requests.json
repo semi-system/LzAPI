@@ -1,0 +1,18 @@
+{
+  "what": "Marks requests to become friends as seen",
+  "seen": null,
+  "request": {
+    "method": "POST",
+    "service": "friend",
+    "path": "/api/friend/recommendsv2/read-requests",
+    "params": {
+      "uids_seen": [
+        "1000000000000000012"
+      ]
+    }
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried.",
+    "Refused with 114 for an empty list."
+  ]
+}

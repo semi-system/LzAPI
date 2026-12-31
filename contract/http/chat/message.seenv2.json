@@ -1,0 +1,18 @@
+{
+  "what": "Tells that we have seen a message",
+  "seen": null,
+  "request": {
+    "method": "POST",
+    "params": {
+      "imei": "<text 11>",
+      "msgInfos": "{\"data\":[{\"at\":0,\"cmd\":0,\"cmi\":\"1001\",\"di\":\"0\",\"gmi\":\"1002\",\"mt\":\"chat.photo\",\"si\":\"1000003\",\"st\":0,\"ts\":5}],\"senderId\":\"7\"}"
+    },
+    "path": "/api/message/seenv2",
+    "service": "chat"
+  },
+  "notes": [
+    "The request is what Semlz sends to the fake server; there is no real answer yet.",
+    "Short conversation ids (`7`) belong to the fake server.",
+    "Called for real on 2026-12-27 and accepted (HTTP 200); the answer was not recorded."
+  ]
+}

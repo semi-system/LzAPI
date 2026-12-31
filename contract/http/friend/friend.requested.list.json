@@ -1,0 +1,40 @@
+{
+  "what": "Requests to become friends that we sent",
+  "seen": "2026-12-27",
+  "request": {
+    "method": "GET",
+    "params": {
+      "imei": "<text 69>"
+    },
+    "path": "/api/friend/requested/list",
+    "service": "friend"
+  },
+  "response": {
+    "1000000000000000085": {
+      "avatar": "https://x.zadn.vn/x.jpg",
+      "bizPkg": {
+        "label": {
+          "EN": "<text 8>",
+          "VI": "<text 8>",
+          "bg_color": "",
+          "title_color": ""
+        },
+        "pkgId": 0
+      },
+      "displayName": "<text 13>",
+      "fReqInfo": {
+        "message": "<text 31>",
+        "src": -1,
+        "time": -1
+      },
+      "globalId": "<text 32>",
+      "isEnterpriseAccount": 0,
+      "userId": "1000000000000000085",
+      "zaloName": "<text 13>"
+    }
+  },
+  "notes": [
+    "The key of each entry is the user's id.",
+    "Those that others sent to us are in `recommendsv2/list`."
+  ]
+}

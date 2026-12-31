@@ -1,0 +1,16 @@
+{
+  "what": "Tells a group that we have seen a message",
+  "seen": "2026-12-27",
+  "request": {
+    "method": "POST",
+    "params": {
+      "imei": "<text 69>",
+      "msgInfos": "{\"data\":[{\"at\":0,\"cmd\":0,\"cmi\":\"1700000000207\",\"di\":\"1000000000000000200\",\"gmi\":\"1000000000201\",\"mt\":\"webchat\",\"si\":\"100000000000000163\",\"st\":0,\"ts\":1700000000208}],\"grid\":\"1000000000000000200\"}"
+    },
+    "path": "/api/group/seenv2",
+    "service": "group"
+  },
+  "response": {
+    "status": 0
+  }
+}

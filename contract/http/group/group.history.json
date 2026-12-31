@@ -1,0 +1,19 @@
+{
+  "what": "Older messages of a group",
+  "seen": null,
+  "request": {
+    "method": "GET",
+    "params": {
+      "count": 50,
+      "grid": "1000010",
+      "imei": "<text 11>"
+    },
+    "path": "/api/group/history",
+    "service": "group"
+  },
+  "notes": [
+    "The request is what Semlz sends to the fake server; there is no real answer yet.",
+    "Short conversation ids (`7`) belong to the fake server.",
+    "On 2026-12-27 the service answered with HTTP status 404."
+  ]
+}

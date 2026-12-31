@@ -1,0 +1,16 @@
+{
+  "what": "Changes settings of the account",
+  "seen": "2026-12-27",
+  "request": {
+    "method": "GET",
+    "params": {
+      "display_seen_status": 1
+    },
+    "path": "/api/setting/update",
+    "service": "auth"
+  },
+  "response": "",
+  "notes": [
+    "A GET although it changes something. Only send the field to change, named as in `/api/setting/me`; except for the priority inbox, which uses `archivedChatStatus` (one source)."
+  ]
+}

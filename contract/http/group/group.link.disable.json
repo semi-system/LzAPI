@@ -1,0 +1,13 @@
+{
+  "what": "Switches the link for joining off",
+  "seen": "2026-12-28",
+  "request": {
+    "method": "GET",
+    "params": {
+      "grid": "1000000000000000095"
+    },
+    "path": "/api/group/link/disable",
+    "service": "group"
+  },
+  "response": ""
+}

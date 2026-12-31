@@ -1,0 +1,19 @@
+{
+  "what": "Turns a voice message into text",
+  "seen": "2026-12-27",
+  "request": {
+    "method": "POST",
+    "params": {
+      "url": "https://x.zdn.vn/x.aac"
+    },
+    "path": "/api/aifeatures/voice2text",
+    "service": "ai_features"
+  },
+  "response": {
+    "req_id": "<text 36>"
+  },
+  "notes": [
+    "`url` is the address of the voice message, as in the message.",
+    "The text comes later, in frame 601 or queue 603: `act_type` is `voice2text`, `act` is `convert_finish`, `data` is JSON as text: `{err, has_more, req_id, text, url}`. See socket/0603-1.json."
+  ]
+}

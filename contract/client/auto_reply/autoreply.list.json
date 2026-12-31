@@ -1,0 +1,17 @@
+{
+  "what": "The automatic answers of a business",
+  "seen": null,
+  "request": {
+    "method": "GET",
+    "service": "auto_reply",
+    "path": "/api/autoreply/list",
+    "params": {
+      "version": 0,
+      "cliLang": "vi"
+    }
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried.",
+    "The answer has `item`, a list, and `version`."
+  ]
+}

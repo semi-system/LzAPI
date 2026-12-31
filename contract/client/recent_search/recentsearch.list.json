@@ -1,0 +1,16 @@
+{
+  "what": "What was searched for lately, on all devices",
+  "seen": null,
+  "request": {
+    "method": "GET",
+    "service": "recent_search",
+    "path": "/api/recentsearch/list",
+    "params": {
+      "version": 0,
+      "imei": "<text 69>"
+    }
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}

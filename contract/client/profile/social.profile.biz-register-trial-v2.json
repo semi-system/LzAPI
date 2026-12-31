@@ -1,0 +1,17 @@
+{
+  "what": "Begins the trial of a business account",
+  "seen": null,
+  "request": {
+    "method": "POST",
+    "service": "profile",
+    "path": "/api/social/profile/biz-register-trial-v2",
+    "params": {
+      "uid": "1000000000000000012",
+      "language": "vi"
+    },
+    "irreversible": true
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}

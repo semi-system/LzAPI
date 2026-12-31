@@ -1,0 +1,16 @@
+{
+  "what": "Tells that messages have arrived",
+  "seen": null,
+  "request": {
+    "method": "POST",
+    "service": "chat",
+    "path": "/api/message/deliveredv2",
+    "params": {
+      "msgInfos": "{\"seen\":0,\"data\":[{\"cmi\":\"1700000000123\",\"gmi\":\"1000000000000000012\",\"si\":\"1000000000000000012\",\"di\":\"0\",\"mt\":\"webchat\",\"st\":-1,\"at\":-1,\"cmd\":-1,\"ts\":\"1700000000123\"}]}"
+    }
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried.",
+    "At most 50 at once."
+  ]
+}

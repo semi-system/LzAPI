@@ -1,0 +1,23 @@
+{
+  "what": "Removes one person from several groups",
+  "seen": null,
+  "request": {
+    "method": "GET",
+    "service": "group",
+    "path": "/api/group/kickout/multi",
+    "params": {
+      "grids": [
+        "1000000000000000200"
+      ],
+      "member": "1000000000000000012",
+      "srcInteraction": 0
+    },
+    "optional": [
+      "srcInteraction"
+    ],
+    "irreversible": true
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}

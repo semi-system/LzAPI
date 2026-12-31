@@ -1,0 +1,17 @@
+{
+  "what": "Moving pictures of a word of the list",
+  "seen": null,
+  "request": {
+    "method": "GET",
+    "service": "sticker",
+    "path": "/api/message/giphy/gifsbydict",
+    "params": {
+      "dic_id": 1,
+      "offset": 0,
+      "limit": 10
+    }
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}

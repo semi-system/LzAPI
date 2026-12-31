@@ -1,0 +1,19 @@
+{
+  "what": "Changes which packs the account has",
+  "seen": null,
+  "request": {
+    "method": "GET",
+    "service": "sticker",
+    "path": "/api/message/sticker/personalized/update",
+    "params": {
+      "version": 1700000000123,
+      "sticker_cates": [
+        10446
+      ],
+      "imei": "<text 69>"
+    }
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}

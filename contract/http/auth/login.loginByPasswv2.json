@@ -1,0 +1,42 @@
+{
+  "what": "Signs in with phone number and password",
+  "seen": "2026-12-28",
+  "code": [
+    "crates/im-auth/src/password.rs"
+  ],
+  "request": {
+    "service": "auth",
+    "method": "POST",
+    "path": "/api/login/loginByPasswv2",
+    "params": {
+      "phone_num": "1000000001",
+      "iso_country_code": "VN",
+      "password": "<text 44>",
+      "salt": "<text 8>",
+      "cptch_token": "",
+      "cptch_answer": "",
+      "make_answer": 0,
+      "language": "vi",
+      "logged_uids": null,
+      "computer_name": "PC",
+      "imei": "<text 69>"
+    }
+  },
+  "errors": {
+    "18012": "too often",
+    "18013": "wrong number",
+    "18017": "wrong number or password",
+    "18022": "wrong signature, also if the fields are in the query",
+    "18029": "a captcha is wanted: see `login.getCaptcha`",
+    "18040": "no password was set",
+    "18060": "wrongly encrypted",
+    "18070": "a confirmation is wanted",
+    "18077": "only a QR code will do",
+    "18023": "those were not the letters of the captcha",
+    "18027": "the captcha is too old"
+  },
+  "notes": [
+    "The fields go into the body as a form. Seen on 2026-12-28 with a real number: the answer was 18029. What a success looks like is not known.",
+    "How the password is encrypted is in docs/protocol/login.md."
+  ]
+}

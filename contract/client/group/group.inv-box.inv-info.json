@@ -1,0 +1,17 @@
+{
+  "what": "An invitation to a group",
+  "seen": null,
+  "request": {
+    "method": "GET",
+    "service": "group",
+    "path": "/api/group/inv-box/inv-info",
+    "params": {
+      "grId": "1000000000000000200",
+      "mcount": 10,
+      "mpage": 1
+    }
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}

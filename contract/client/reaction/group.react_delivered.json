@@ -1,0 +1,19 @@
+{
+  "what": "Tells that reactions have arrived in a group",
+  "seen": null,
+  "request": {
+    "method": "POST",
+    "service": "reaction",
+    "path": "/api/group/react_delivered",
+    "params": {
+      "grid": "1000000000000000200",
+      "msg_ids": [
+        "1000000000000000012"
+      ],
+      "imei": "<text 69>"
+    }
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}

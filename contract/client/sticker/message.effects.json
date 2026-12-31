@@ -1,0 +1,17 @@
+{
+  "what": "Effects by their ids",
+  "seen": null,
+  "request": {
+    "method": "GET",
+    "service": "sticker",
+    "path": "/api/message/effects",
+    "params": {
+      "effect_ids": [
+        1
+      ]
+    }
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}

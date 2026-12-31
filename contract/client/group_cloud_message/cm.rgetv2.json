@@ -1,0 +1,20 @@
+{
+  "what": "Messages of a group around one of them",
+  "seen": null,
+  "request": {
+    "method": "GET",
+    "service": "group_cloud_message",
+    "path": "/api/cm/rgetv2",
+    "params": {
+      "groupId": "1000000000000000200",
+      "globalMsgId": "1000000000000000012",
+      "count": 50,
+      "msgJump": 1,
+      "msgIds": [],
+      "src": -1
+    }
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}

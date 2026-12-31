@@ -1,0 +1,47 @@
+{
+  "what": "The other side has received or seen something",
+  "seen": "2026-12-27",
+  "code": [
+    "crates/im-chat/src/receipts.rs"
+  ],
+  "request": {
+    "cmd": 502,
+    "sub": 0
+  },
+  "received": {
+    "data": {
+      "clearUnreads": [],
+      "delivereds": [
+        {
+          "deliveredUids": [
+            "100000000000000156"
+          ],
+          "mSTs": -1,
+          "msgId": "1000000000317",
+          "realMsgId": "0",
+          "seen": 0,
+          "seenUids": []
+        }
+      ],
+      "eesession": [],
+      "groupMsgs": [],
+      "groupSeens": [],
+      "more": 0,
+      "msgs": [],
+      "pageMsgs": [],
+      "seens": [
+        {
+          "idTo": "100000000000000156",
+          "msgId": "1000000000317",
+          "realMsgId": "0"
+        }
+      ]
+    },
+    "error_code": 0,
+    "error_message": ""
+  },
+  "notes": [
+    "The person is in `deliveredUids`, `seenUids`, or `idTo` within `seens`. The message is `realMsgId`, or `msgId` if that is \"0\".",
+    "There is no \"seen\" if either side has switched off `display_seen_status` (see http/auth/setting.me.json)."
+  ]
+}

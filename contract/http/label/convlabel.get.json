@@ -1,0 +1,21 @@
+{
+  "what": "Labels and their conversations",
+  "seen": "2026-12-27",
+  "request": {
+    "method": "GET",
+    "params": {
+      "imei": "<text 69>"
+    },
+    "path": "/api/convlabel/get",
+    "service": "label"
+  },
+  "response": {
+    "labelData": "[{\"color\":\"<text 7>\",\"conversations\":[],\"createTime\":1700000000069,\"emoji\":\"\",\"id\":1,\"offset\":1,\"text\":\"<text 10>\",\"textKey\":\"\"}]",
+    "lastUpdateTime": 1700000000069,
+    "version": 1
+  },
+  "notes": [
+    "`labelData` is JSON as text. The `conversations` of a label have the prefix `u` for one person, `g` for a group (not seen yet).",
+    "`color` has the form `#rrggbb`."
+  ]
+}

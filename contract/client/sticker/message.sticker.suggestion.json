@@ -1,0 +1,15 @@
+{
+  "what": "Stickers to greet with",
+  "seen": null,
+  "request": {
+    "method": "GET",
+    "service": "sticker",
+    "path": "/api/message/sticker/suggestion",
+    "params": {
+      "imei": "<text 69>"
+    }
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}

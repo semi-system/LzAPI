@@ -1,0 +1,18 @@
+{
+  "what": "Removes a saved bank account",
+  "seen": null,
+  "request": {
+    "method": "POST",
+    "service": "zimsg",
+    "path": "/api/transfer/delete",
+    "params": {
+      "account_id": 1,
+      "is_default": false,
+      "language": "vi"
+    },
+    "irreversible": true
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}

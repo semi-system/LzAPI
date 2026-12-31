@@ -1,0 +1,22 @@
+{
+  "what": "Goes into a call of a group that is going on",
+  "seen": null,
+  "request": {
+    "method": "GET",
+    "service": "voice_call",
+    "path": "/api/voicecall/group/join",
+    "params": {
+      "userId": 100000004,
+      "callId": 100000002,
+      "hostCall": 100000001,
+      "status": 0,
+      "srcJoinCall": 0,
+      "audiostate": 0,
+      "videostate": 1,
+      "data": ""
+    }
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}

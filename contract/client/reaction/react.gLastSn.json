@@ -1,0 +1,20 @@
+{
+  "what": "Up to where we have seen reactions",
+  "seen": null,
+  "request": {
+    "method": "GET",
+    "service": "reaction",
+    "path": "/api/react/gLastSn",
+    "params": {
+      "group": [
+        "1000000000000000200"
+      ],
+      "oneone": [
+        "1000000000000000012"
+      ]
+    }
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}

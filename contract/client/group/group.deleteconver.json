@@ -1,0 +1,25 @@
+{
+  "what": "Deletes the whole conversation of a group at the service, for us",
+  "seen": null,
+  "request": {
+    "method": "POST",
+    "service": "group",
+    "path": "/api/group/deleteconver",
+    "params": {
+      "grid": "1000000000000000200",
+      "cliMsgId": 1700000000123,
+      "conver": {
+        "ownerId": "1000000000000000012",
+        "cliMsgId": "1700000000123",
+        "globalMsgId": "1000000000000000012"
+      },
+      "onlyMe": 1,
+      "imei": "<text 69>"
+    },
+    "irreversible": true
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried.",
+    "What `conver` looks like was not seen; other clients name the last message there."
+  ]
+}

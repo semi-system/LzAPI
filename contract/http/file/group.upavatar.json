@@ -1,0 +1,24 @@
+{
+  "what": "Gives a group another picture",
+  "seen": "2026-12-28",
+  "request": {
+    "method": "POST",
+    "params": {
+      "grid": "1000000000000000095",
+      "avatarSize": 120,
+      "clientId": "<text 27>",
+      "imei": "<text 69>",
+      "originWidth": 640,
+      "originHeight": 640
+    },
+    "path": "/api/group/upavatar",
+    "service": "file",
+    "query": {
+      "type": null
+    }
+  },
+  "response": "",
+  "notes": [
+    "The picture is a JPEG in the form field `fileContent`, unlike pieces of files."
+  ]
+}

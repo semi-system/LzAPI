@@ -1,0 +1,19 @@
+{
+  "what": "The catalogues of a business",
+  "seen": null,
+  "request": {
+    "method": "POST",
+    "service": "catalog",
+    "path": "/api/prodcatalog/catalog/list",
+    "params": {
+      "version_list_catalog": 0,
+      "limit": 20,
+      "last_product_id": -1,
+      "page": 0
+    }
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried.",
+    "Pages count from 0. The answer has `items`, `has_more` and `version`."
+  ]
+}

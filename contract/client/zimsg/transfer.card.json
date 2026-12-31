@@ -1,0 +1,22 @@
+{
+  "what": "Sends a bank account as a card",
+  "seen": null,
+  "request": {
+    "method": "POST",
+    "service": "zimsg",
+    "path": "/api/transfer/card",
+    "params": {
+      "binBank": 970436,
+      "numAccBank": "0123456789",
+      "nameAccBank": "<text 12>",
+      "cliMsgId": 1700000000123,
+      "tsMsg": 1700000000123,
+      "destUid": "1000000000000000012",
+      "destType": 0
+    }
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried.",
+    "`binBank` is the number of the bank from `transfer.conf`. `destType` is taken to be 1 for a group and 0 for a person, as elsewhere."
+  ]
+}

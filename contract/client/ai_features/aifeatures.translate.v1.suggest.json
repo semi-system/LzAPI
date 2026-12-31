@@ -1,0 +1,23 @@
+{
+  "what": "Asks whether a text is worth translating",
+  "seen": null,
+  "request": {
+    "method": "POST",
+    "service": "ai_features",
+    "path": "/api/aifeatures/translate/v1/suggest",
+    "params": {
+      "reqId": "pcw_1",
+      "threadId": "1000000000000000012",
+      "type": 0,
+      "srcLang": "en",
+      "desLang": "vi",
+      "msg": {
+        "text": "<text 12>"
+      }
+    }
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried.",
+    "The result comes over the socket as `suggest_translate_resp`."
+  ]
+}

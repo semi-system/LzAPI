@@ -1,0 +1,18 @@
+{
+  "what": "Makes a link for joining a group",
+  "seen": "2026-12-28",
+  "request": {
+    "method": "GET",
+    "params": {
+      "grid": "1000000000000000095",
+      "imei": "<text 69>"
+    },
+    "path": "/api/group/link/new",
+    "service": "group"
+  },
+  "response": {
+    "link": "https://x.zalo.me/x.jpg",
+    "expiration_date": 1700000000003,
+    "enabled": 1
+  }
+}

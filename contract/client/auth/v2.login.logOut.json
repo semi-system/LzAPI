@@ -1,0 +1,20 @@
+{
+  "what": "Ends this session",
+  "seen": null,
+  "request": {
+    "method": "POST",
+    "service": "auth",
+    "path": "/api/v2/login/logOut",
+    "params": {
+      "time": 1700000123,
+      "imei": "<text 69>",
+      "computer_name": "PC",
+      "language": "vi"
+    },
+    "irreversible": true
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried.",
+    "The unit of `time` was not seen; other requests of the kind use seconds."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "what": "Tells that messages of a group have arrived",
+  "seen": null,
+  "request": {
+    "method": "POST",
+    "service": "group",
+    "path": "/api/group/deliveredv2",
+    "params": {
+      "msgInfos": "{\"seen\":0,\"data\":[{\"cmi\":\"1700000000123\",\"gmi\":\"1000000000000000012\",\"si\":\"1000000000000000012\",\"di\":\"1000000000000000200\",\"mt\":\"webchat\",\"st\":-1,\"at\":-1,\"cmd\":-1,\"ts\":\"1700000000123\"}],\"grid\":\"1000000000000000200\"}",
+      "imei": "<text 69>"
+    }
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}

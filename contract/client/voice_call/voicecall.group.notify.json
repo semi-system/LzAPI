@@ -1,0 +1,19 @@
+{
+  "what": "Tells the others of a call something",
+  "seen": null,
+  "request": {
+    "method": "GET",
+    "service": "voice_call",
+    "path": "/api/voicecall/group/notify",
+    "params": {
+      "callId": 100000002,
+      "hostCall": 100000001,
+      "callType": 0,
+      "status": 0,
+      "data": ""
+    }
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}

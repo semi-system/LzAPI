@@ -1,0 +1,19 @@
+{
+  "what": "Removes something from there",
+  "seen": null,
+  "request": {
+    "method": "POST",
+    "service": "media_store",
+    "path": "/api/mediastore/remove",
+    "params": {
+      "media_type": 1,
+      "media_id": "1000000000000000012",
+      "group_id": "1000000000000000200"
+    },
+    "inQuery": true,
+    "irreversible": true
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "what": "Removes a note or a reminder of a group",
+  "seen": "2026-12-27",
+  "request": {
+    "method": "POST",
+    "params": {
+      "grid": "1000000000000000068",
+      "imei": "<text 69>",
+      "topicId": "1000000080"
+    },
+    "path": "/api/board/topic/remove",
+    "service": "group_board"
+  },
+  "response": ""
+}

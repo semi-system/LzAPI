@@ -1,0 +1,36 @@
+{
+  "what": "Makes a reminder for two people",
+  "seen": "2026-12-27",
+  "request": {
+    "service": "group_board",
+    "method": "POST",
+    "path": "/api/board/oneone/create",
+    "params": {
+      "objectData": "{\"toUid\":\"1000000000000000012\",\"type\":0,\"color\":-16245706,\"emoji\":\"<text 1>\",\"startTime\":1700000000001,\"duration\":-1,\"params\":{\"title\":\"<text 5>\"},\"needPin\":false,\"repeat\":0,\"creatorUid\":\"1000000000000000067\",\"src\":1}",
+      "imei": "<text 69>"
+    }
+  },
+  "response": {
+    "color": -10000068,
+    "createTime": 1700000000070,
+    "creatorUid": "100000000000000067",
+    "editTime": 1700000000070,
+    "emoji": "<text 1>",
+    "endTime": 0,
+    "onlyMe": 0,
+    "params": {
+      "setTitle": true,
+      "title": "<text 18>"
+    },
+    "reminderId": "100000000000000071",
+    "repeat": 0,
+    "repeatRule": [],
+    "startTime": 1700000000069,
+    "toUid": "1000000000000000012",
+    "type": 0
+  },
+  "notes": [
+    "`objectData` is JSON as text; `startTime` is in ms. `repeat`: 0 once, 2 weekly (live); 1 daily, 3 monthly (one source). The server makes up `repeatRule` itself.",
+    "Afterwards both sides get a `chat.ecard` message and frame 601 with `create_reminder11`."
+  ]
+}

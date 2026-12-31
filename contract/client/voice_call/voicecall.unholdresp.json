@@ -1,0 +1,15 @@
+{
+  "what": "Answers that a call goes on",
+  "seen": null,
+  "request": {
+    "method": "GET",
+    "service": "voice_call",
+    "path": "/api/voicecall/unholdresp",
+    "params": {
+      "toId": "1000000000000000012"
+    }
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}

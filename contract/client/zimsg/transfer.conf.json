@@ -1,0 +1,13 @@
+{
+  "what": "The banks that are known",
+  "seen": null,
+  "request": {
+    "method": "GET",
+    "service": "zimsg",
+    "path": "/api/transfer/conf",
+    "params": null
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}

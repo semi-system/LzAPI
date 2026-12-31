@@ -1,0 +1,22 @@
+{
+  "what": "Uploads the photo of a product",
+  "seen": null,
+  "request": {
+    "method": "POST",
+    "service": "file",
+    "path": "/api/product/upload/photo",
+    "params": {
+      "totalChunk": 1,
+      "fileName": "<text 9>",
+      "clientId": 1700000000123,
+      "totalSize": 1024,
+      "imei": "<text 69>",
+      "chunkId": 1,
+      "toid": "1000000000000000012"
+    }
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried.",
+    "Only the address and `chunkContent` were seen; the fields are those of other uploads."
+  ]
+}

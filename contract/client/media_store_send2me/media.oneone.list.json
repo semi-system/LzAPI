@@ -1,0 +1,21 @@
+{
+  "what": "Pictures, files and links among one's own notes",
+  "seen": null,
+  "request": {
+    "method": "GET",
+    "service": "media_store_send2me",
+    "path": "/api/media/oneone/list",
+    "params": {
+      "media_type": 1,
+      "limit": 50,
+      "last_id": "1000000000000000012"
+    },
+    "optional": [
+      "limit",
+      "last_id"
+    ]
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}

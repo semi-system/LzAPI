@@ -1,0 +1,26 @@
+{
+  "what": "Replies to a message in a group",
+  "seen": "2026-12-27",
+  "request": {
+    "method": "POST",
+    "params": {
+      "clientId": 1700000000363,
+      "grid": "1000000000000000200",
+      "imei": "<text 69>",
+      "language": "vi",
+      "message": "<text 19>",
+      "qmsg": "<text 18>",
+      "qmsgCliId": 1700000000359,
+      "qmsgId": 1000000000360,
+      "qmsgOwner": 100000000000000067,
+      "qmsgTs": 1700000000362,
+      "qmsgType": 1,
+      "visibility": 0
+    },
+    "path": "/api/group/quote",
+    "service": "group"
+  },
+  "response": {
+    "msgId": "1000000000364"
+  }
+}

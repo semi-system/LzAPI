@@ -1,0 +1,62 @@
+{
+  "what": "What a group is like that a link leads to",
+  "seen": "2026-12-28",
+  "request": {
+    "method": "GET",
+    "params": {
+      "link": "https://x.zalo.me/x.jpg",
+      "avatar_size": 120,
+      "member_avatar_size": 120,
+      "mpage": 1
+    },
+    "path": "/api/group/link/ginfo",
+    "service": "group"
+  },
+  "response": {
+    "groupId": "1000000000000000095",
+    "name": "<text 8>",
+    "desc": "",
+    "type": 1,
+    "creatorId": "1000000000000000012",
+    "avt": "https://x.zadn.vn/x.jpg",
+    "fullAvt": "https://x.zadn.vn/x.jpg",
+    "adminIds": [],
+    "admins": [],
+    "currentMems": [
+      {
+        "id": "1000000000000000012",
+        "dName": "<text 5>",
+        "zaloName": "<text 5>",
+        "avatar": "https://x.zadn.vn/x.jpg",
+        "avatar_25": "",
+        "accountStatus": 0,
+        "type": 0
+      }
+    ],
+    "hasMoreMember": 0,
+    "subType": 1,
+    "totalMember": 2,
+    "setting": {
+      "joinAppr": 0,
+      "addMemberOnly": 0,
+      "banDuration": 0,
+      "bannFeature": 0,
+      "blockName": 0,
+      "dirtyMedia": 0,
+      "enableMsgHistory": 1,
+      "lockCreatePoll": 0,
+      "lockCreatePost": 0,
+      "lockSendMsg": 0,
+      "lockViewMember": 0,
+      "setTopicOnly": 0,
+      "signAdminMsg": 1
+    },
+    "globalId": "<text 32>"
+  },
+  "errors": {
+    "227": "There is no such link, or not any more"
+  },
+  "notes": [
+    "Members come in pages, from `mpage` 1 on."
+  ]
+}

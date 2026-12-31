@@ -1,0 +1,28 @@
+{
+  "what": "Adds an automatic answer",
+  "seen": null,
+  "request": {
+    "method": "POST",
+    "service": "auto_reply",
+    "path": "/api/autoreply/create",
+    "params": {
+      "cliLang": "vi",
+      "enable": true,
+      "content": "<text 12>",
+      "startTime": 1700000000123,
+      "endTime": 1700000000123,
+      "recurrence": [
+        "RRULE:FREQ=DAILY;"
+      ],
+      "scope": 0,
+      "uids": [
+        "1000000000000000012"
+      ]
+    },
+    "inQuery": true
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried.",
+    "`recurrence` is a list of rules. What the official client writes as its default was not seen, only that there is one."
+  ]
+}

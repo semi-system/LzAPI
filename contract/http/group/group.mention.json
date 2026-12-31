@@ -1,0 +1,25 @@
+{
+  "what": "Sends text that mentions someone to a group",
+  "seen": "2026-12-28",
+  "request": {
+    "method": "POST",
+    "params": {
+      "clientId": 9,
+      "grid": "7",
+      "imei": "<text 11>",
+      "language": "vi",
+      "mentionInfo": "[{\"len\":4,\"pos\":0,\"type\":1,\"uid\":\"<text 2>\"},{\"len\":5,\"pos\":5,\"type\":0,\"uid\":\"1000004\"}]",
+      "message": "<text 11>",
+      "ttl": 0,
+      "visibility": 0
+    },
+    "path": "/api/group/mention",
+    "service": "group"
+  },
+  "response": {
+    "msgId": "1000000000072"
+  },
+  "notes": [
+    "Short conversation ids (`7`) belong to the fake server."
+  ]
+}

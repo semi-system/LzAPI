@@ -1,0 +1,13 @@
+{
+  "what": "Tells that the window is in the background",
+  "seen": null,
+  "request": {
+    "method": "POST",
+    "service": "profile",
+    "path": "/api/social/profile/changefgtobg",
+    "params": null
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}

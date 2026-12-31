@@ -1,0 +1,17 @@
+{
+  "what": "Makes a community out of a group, for good",
+  "seen": null,
+  "request": {
+    "method": "GET",
+    "service": "group",
+    "path": "/api/group/upgrade/community",
+    "params": {
+      "grId": "1000000000000000200",
+      "language": "vi"
+    },
+    "irreversible": true
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "what": "Recalls a message of ours in a group",
+  "seen": "2026-12-27",
+  "request": {
+    "method": "POST",
+    "params": {
+      "cliMsgIdUndo": "1700000000359",
+      "clientId": 1700000000405,
+      "grid": "1000000000000000200",
+      "imei": "<text 69>",
+      "msgId": "1000000000360",
+      "visibility": 0
+    },
+    "path": "/api/group/undomsg",
+    "service": "group"
+  },
+  "response": {
+    "status": 0
+  }
+}

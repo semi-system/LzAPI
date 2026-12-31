@@ -1,0 +1,34 @@
+{
+  "what": "Sends an uploaded file",
+  "seen": "2026-12-27",
+  "request": {
+    "method": "POST",
+    "params": {
+      "checksum": "<text 32>",
+      "checksumSha": "",
+      "clientId": 1700000000354,
+      "extention": "<text 3>",
+      "fType": 1,
+      "fdata": "{}",
+      "fileCount": 0,
+      "fileExt": "<text 3>",
+      "fileId": "100000000356",
+      "fileName": "<text 11>",
+      "fileSize": "1000355",
+      "fileUrl": "https://x.zdn.vn/x",
+      "imei": "<text 69>",
+      "toid": "1000000000000000012",
+      "totalSize": 1000355,
+      "ttl": 0,
+      "zsource": -1
+    },
+    "path": "/api/message/asyncfile/msg",
+    "service": "file"
+  },
+  "response": {
+    "msgId": "1000000000359"
+  },
+  "notes": [
+    "To pass on a file that is at the server, the time in ms will do as `fileId`, but `checksum` has to be there; without it the answer is 114."
+  ]
+}

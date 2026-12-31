@@ -1,0 +1,27 @@
+{
+  "what": "Changes whether a conversation is translated by itself",
+  "seen": null,
+  "request": {
+    "method": "POST",
+    "service": "ai_features",
+    "path": "/api/aifeatures/translate/v1/setting",
+    "params": {
+      "threadId": "1000000000000000012",
+      "type": 0,
+      "suggest": 1,
+      "auto": 1,
+      "srcLang": "en",
+      "desLang": "vi"
+    },
+    "optional": [
+      "suggest",
+      "auto",
+      "srcLang",
+      "desLang"
+    ]
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried.",
+    "`type` is 1 for a group."
+  ]
+}

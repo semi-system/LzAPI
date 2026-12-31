@@ -1,0 +1,24 @@
+{
+  "what": "Invites one person to several groups",
+  "seen": null,
+  "request": {
+    "method": "GET",
+    "service": "group",
+    "path": "/api/group/invite/multi",
+    "params": {
+      "grids": [
+        "1000000000000000200"
+      ],
+      "member": "1000000000000000012",
+      "memberType": -1,
+      "srcInteraction": 0,
+      "clientLang": "vi"
+    },
+    "optional": [
+      "srcInteraction"
+    ]
+  },
+  "notes": [
+    "Read in the official client for computers on 2026-12-31. Not tried."
+  ]
+}
