@@ -83,7 +83,7 @@ export class Business {
   }
 
   async autoReplies(): Promise<AutoReply[]> {
-    const data = await ask(this.#core, "autoreply.list");
+    const data = await ask(this.#core, "autoreply.list", { version: 0 });
     return listOf(data?.item ?? data?.items).map((entry) => ({
       id: numberOf(entry?.id) ?? 0,
       isOn: isTrue(entry?.enable),

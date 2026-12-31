@@ -202,7 +202,7 @@ export class Messages {
     const answer = await askIn(this.#core, thread, toUser, toGroup, {
       ...params,
       clientId: "clientId" in params ? params.clientId : clientId,
-      ttl: message.lifetimeMs || (toGroup === "group.sendmsg" || (toGroup === "group.quote" && isGroup) ? undefined : 0),
+      ttl: message.lifetimeMs || (isGroup && (toGroup === "group.sendmsg" || toGroup === "group.quote") ? undefined : 0),
       ...(isGroup && VISIBLE.has(toGroup) && { visibility: 0 }),
     });
     return { id: idOf(answer?.msgId) ?? "", clientId: String(clientId), thread };

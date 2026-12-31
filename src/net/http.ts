@@ -12,6 +12,8 @@ const REPLY_MS = 20_000;
 /** For questions that the server answers only once something has happened. */
 const PATIENT_MS = 65_000;
 const STALLED_MS = 30_000;
+/** Idle connections are not kept longer, or a request could go into one that the server is just closing. */
+const IDLE_MS = 10_000;
 const MAX_REDIRECTS = 4;
 export const MAX_BODY = 32 * 1024 * 1024;
 
@@ -28,6 +30,19 @@ export interface Piece {
   bytes: Uint8Array;
   /** Fields of words that stand before the file. */
   words?: Record<string, string>;
+}
+
+/** What is used of a WebSocket. Named here, so that nobody needs the types of `ws` to use this package. */
+export interface Socket {
+  readonly readyState: number;
+  readonly OPEN: number;
+  send(bytes: Uint8Array): void;
+  ping(): void;
+  close(): void;
+  terminate(): void;
+  on(event: "message", listener: (bytes: Buffer | ArrayBuffer | Buffer[], isBinary: boolean) => void): unknown;
+  on(event: "open" | "ping" | "pong" | "error" | "close", listener: () => void): unknown;
+  removeAllListeners(): unknown;
 }
 
 export interface HttpOptions {
@@ -48,7 +63,7 @@ export class HttpClient {
   constructor(options: HttpOptions, loopback?: typeof LOOPBACK) {
     this.#options = options;
     this.#loopback = loopback === LOOPBACK;
-    this.#agent = options.agent ?? new (this.#loopback ? http : https).Agent({ keepAlive: true, maxSockets: 8 });
+    this.#agent = options.agent ?? new (this.#loopback ? http : https).Agent({ keepAlive: true, maxSockets: 8, timeout: IDLE_MS });
   }
 
   /** Whether cookies would be sent to the address. */
@@ -214,7 +229,7 @@ export class HttpClient {
   }
 
   /** Not open yet: wait for its events. */
-  openSocket(url: URL, cookies: Cookies): WebSocket {
+  openSocket(url: URL, cookies: Cookies): Socket {
     if (!this.trusts(url)) throw blocked(url);
     return new WebSocket(url, {
       headers: { "User-Agent": this.#options.userAgent, Referer: `${ORIGIN}/`, Cookie: cookies.header },

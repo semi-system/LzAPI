@@ -98,7 +98,7 @@ export const ENDPOINTS: { readonly [Name in keyof Endpoints]: Endpoint } = {
   "group.blockedmems.remove": {"service":"group","method":"GET","path":"/api/group/blockedmems/remove"},
   "group.change-owner": {"service":"group","method":"GET","path":"/api/group/change-owner","imei":true,"defaults":{"language":"vi"}},
   "group.create.v2": {"service":"group","method":"POST","path":"/api/group/create/v2","imei":true,"clientId":"number","defaults":{"zsource":601,"clientLang":"vi","nameChanged":1,"createLink":1},"long":["clientId"]},
-  "group.deletemsg": {"service":"group","method":"POST","path":"/api/group/deletemsg"},
+  "group.deletemsg": {"service":"group","method":"POST","path":"/api/group/deletemsg","long":["cliMsgId","msgs.*.cliMsgId","msgs.*.globalMsgId"]},
   "group.disperse": {"service":"group","method":"POST","path":"/api/group/disperse","imei":true},
   "group.getStatusMsg": {"service":"group","method":"POST","path":"/api/group/getStatusMsg"},
   "group.getlg.v4": {"service":"group","method":"GET","path":"/api/group/getlg/v4","params":"none"},

@@ -1,11 +1,10 @@
 /** Keeps an account in step with the service. See docs/protocol/realtime.md. */
 
-import type WebSocket from "ws";
 import { ZaloError } from "../errors.ts";
 import { type Loose, idOf, isTrue, listOf, numberOf, unfold } from "../json.ts";
 import { SESSION_OVER, refusal } from "../net/envelope.ts";
 import { type Frame, FrameCodec, encodeFrame } from "../net/frames.ts";
-import type { HttpClient } from "../net/http.ts";
+import type { HttpClient, Socket } from "../net/http.ts";
 import type { Cursor, Session } from "../net/session.ts";
 
 const GREETING = 1;
@@ -61,7 +60,7 @@ export class Link {
   readonly #events: LinkEvents;
   readonly #asked = new Map<string, Asked>();
   #outbox: Buffer[] = [];
-  #socket: WebSocket | undefined;
+  #socket: Socket | undefined;
   #isOnline = false;
   #running: AbortController | undefined;
   #requests = 0;
@@ -256,7 +255,7 @@ export class Link {
     });
   }
 
-  #begin(socket: WebSocket, pulls: Map<string, Pull>, entry: Loose): void {
+  #begin(socket: Socket, pulls: Map<string, Pull>, entry: Loose): void {
     const cmd = numberOf(entry?.cmd);
     if (cmd === undefined) return;
     const queue = `${cmd}/${numberOf(entry.subCmd) ?? 0}`;
@@ -267,7 +266,7 @@ export class Link {
   }
 
   /** Asks for what follows the queue's cursor, or for its beginning if there is none. */
-  #pull(socket: WebSocket, queue: string): void {
+  #pull(socket: Socket, queue: string): void {
     if (socket.readyState !== socket.OPEN) return;
     const [cmd, sub] = queue.split("/").map(Number) as [number, number];
     const last = this.#session.cursors.get(queue)?.lastId;
@@ -276,7 +275,7 @@ export class Link {
     socket.send(encodeFrame(cmd, sub, { first: !known, reqId: `req_${this.#requests++}`, lastId: known ? last : start, preIds: [] }));
   }
 
-  async #take(socket: WebSocket, pulls: Map<string, Pull>, frame: Frame): Promise<void> {
+  async #take(socket: Socket, pulls: Map<string, Pull>, frame: Frame): Promise<void> {
     const queue = `${frame.cmd}/${frame.sub}`;
     const pull = pulls.get(queue);
     await this.#events.frame(frame, !pull ? "pushed" : pull.history ? "history" : "missed");

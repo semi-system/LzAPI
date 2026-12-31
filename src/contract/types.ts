@@ -2179,12 +2179,12 @@ export interface Endpoints {
    */
   "group.deletemsg": {
     params: {
-      cliMsgId: number;
+      cliMsgId: number | string;
       grid: string;
       msgs: {
-        cliMsgId: number;
+        cliMsgId: number | string;
         destId: string;
-        globalMsgId: number;
+        globalMsgId: number | string;
         ownerId: string;
       }[];
       onlyMe: number;

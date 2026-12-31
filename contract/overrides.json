@@ -20,7 +20,7 @@
   "group.leave": { "defaults": { "silent": 0 } },
   "group.inv-box.list": { "optional": ["lastGroupId"] },
   "aifeatures.translate.v1.manual": { "optional": ["srcLang"] },
-  "login.reqqr": {},
+  "group.deletemsg": { "long": ["cliMsgId", "msgs.*.cliMsgId", "msgs.*.globalMsgId"] },
   "message.sticker.category.list.v2": { "emptyText": true },
   "message.sticker.personalized.list": { "emptyText": true },
   "profile.upavatar": { "keepClientId": true, "fileField": "fileContent" },

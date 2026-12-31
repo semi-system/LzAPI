@@ -1,0 +1,8 @@
+LzAPI
+Copyright 2026 The LzAPI authors
+
+Unofficial. Not affiliated with or endorsed by VNG or Zalo; "Zalo" is a trademark of its owner and is used only to
+describe compatibility.
+
+The samples in contract/ and the description in docs/protocol come from Semlz (https://github.com/semi-system/semlz),
+Copyright 2026 The Semlz authors, under the Apache License 2.0. The code was written after that of Semlz.

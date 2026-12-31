@@ -5,7 +5,7 @@
  * - `session-expired`: sign in again
  * - `rate-limited`: too often. See `retryAfterMs`
  * - `rejected`: the service refused. See `serverCode`
- * - `protocol`: something could not be read
+ * - `protocol`: an answer could not be read. What was asked for may have been done all the same
  * - `blocked-host`: the address does not belong to the service
  * - `too-large`: more than whoever asked was ready to take
  * - `cancelled`: given up by the caller, or declined by a person

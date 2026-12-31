@@ -22,6 +22,8 @@ interface Override {
   keepClientId?: true;
   fileField?: string;
   paramField?: string;
+  /** Places of ids that are short in the sample, because it comes from a fake server. */
+  long?: string[];
 }
 
 /** What stands for the same everywhere, and may be left out. */
@@ -68,6 +70,13 @@ function longPlaces(value: unknown, path: string): string[] {
   return Object.entries(value).flatMap(([name, inner]) => longPlaces(inner, path ? `${path}.${name}` : name));
 }
 
+function asLong(value: any, [name, ...rest]: string[]): any {
+  if (name === undefined) return { long: String(value) };
+  if (name === "*") return value.map((entry: unknown) => asLong(entry, rest));
+  if (!(name in value)) throw new Error(`there is no ${name}`);
+  return { ...value, [name]: asLong(value[name], rest) };
+}
+
 const comment = (lines: string[], depth: string) => {
   const text = lines.map((line) => line.replaceAll("*/", "* /").replace(/\[([^\]]+)\]\([^)]*\.json\)/g, "`$1`"));
   return text.length === 1 ? `${depth}/** ${text[0]} */` : `${depth}/**\n${text.map((line) => `${depth} *${line ? ` ${line}` : ""}`).join("\n")}\n${depth} */`;
@@ -90,7 +99,7 @@ for (const { file, sample } of samples) {
   known.add(name);
   if (isSigned(path)) continue;
   const override = overrides[name] ?? {};
-  const fields = params === null ? null : { ...(params as Record<string, unknown>), ...override.extra };
+  const fields = params === null ? null : (override.long ?? []).reduce((all, place) => asLong(all, place.split(".")), { ...(params as Record<string, unknown>), ...override.extra } as any) as Record<string, unknown>;
   const has = (field: string) => fields !== null && field in fields;
   const defaults: Record<string, unknown> = { ...Object.fromEntries(Object.entries(USUAL).filter(([field]) => has(field) && !(field in (override.extra ?? {})))), ...override.defaults };
   // The number of a language in one place.

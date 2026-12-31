@@ -1,6 +1,6 @@
 # LzAPI: design
 
-2026-12-31. Waiting for approval; nothing is built yet.
+2026-12-31. Approved and built on the same day. Where the code differs, the code and the README are right: there are two more kinds of errors (`cancelled`, `invalid`), some events have other names, and the store for encrypted conversations is given to `encrypted.use`.
 
 "Decided" marks what the owner of the project has chosen. Everything else is a proposal of this document and can be changed.
 

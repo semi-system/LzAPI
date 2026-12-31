@@ -67,8 +67,9 @@ export class Caller {
   }
 
   #complete(endpoint: Endpoint, given: Record<string, unknown>): Record<string, unknown> {
-    const params: Record<string, unknown> = { ...endpoint.defaults, ...given };
-    for (const [name, value] of Object.entries(params)) if (value === undefined) delete params[name];
+    const params: Record<string, unknown> = { ...endpoint.defaults };
+    // What is not there does not take the place of what is usual.
+    for (const [name, value] of Object.entries(given)) if (value !== undefined) params[name] = value;
     if (endpoint.imei) params.imei ??= this.session.device.id;
     if (endpoint.clientId) {
       const id = this.session.nextClientId();
