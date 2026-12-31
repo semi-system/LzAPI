@@ -85,6 +85,17 @@ const SEALED = [513, 514, 515, 535, 551, 552, 713, 715];
 const ARRANGING = ["pinned_convers", "mute", "label_convers", "mark_unread", "archived_chat", "my_settings"];
 const SAVE_AFTER_MS = 1_000;
 
+/** Errors of listeners end up where they would without this: nobody catches them, but everything else goes on first. */
+function guarded(what: () => unknown): void {
+  try {
+    what();
+  } catch (error) {
+    process.nextTick(() => {
+      throw error;
+    });
+  }
+}
+
 /** One account. Several of them work side by side. */
 export class Zalo extends EventEmitter<ZaloEvents> {
   readonly media: Media;
@@ -105,17 +116,19 @@ export class Zalo extends EventEmitter<ZaloEvents> {
   readonly business: Business;
   readonly #core: Core;
   readonly #ears = new Set<(control: Control) => void>();
+  /** How to tell those who wait for the connection that it will not come. */
+  readonly #connecting = new Set<() => void>();
   #saving: NodeJS.Timeout | undefined;
 
   private constructor(http: HttpClient, session: Session, options: ZaloOptions) {
     super();
     const link = new Link(http, session, {
-      online: () => this.emit("connected"),
+      online: () => this.#tell("connected"),
       offline: (why, retryMs) => {
-        if (why === "expired") this.emit("expired");
+        if (why === "expired") this.#tell("expired");
         else if (retryMs !== undefined) {
-          if (why === "elsewhere") this.emit("replaced");
-          this.emit("disconnected", why, retryMs);
+          if (why === "elsewhere") this.#tell("replaced");
+          this.#tell("disconnected", why, retryMs);
         }
       },
       frame: (frame, how) => this.#take(frame, how),
@@ -236,26 +249,34 @@ export class Zalo extends EventEmitter<ZaloEvents> {
     return new Promise((resolve, reject) => {
       const good = () => done(resolve);
       const bad = () => done(() => reject(new ZaloError("session-expired", "the session has ended")));
+      const given = () => done(() => reject(new ZaloError("cancelled", "disconnected before the connection was there")));
       const done = (what: () => void) => {
         this.off("connected", good);
         this.off("expired", bad);
+        this.#connecting.delete(given);
         what();
       };
       this.on("connected", good);
       this.on("expired", bad);
+      this.#connecting.add(given);
       this.#core.link.start();
     });
   }
 
-  /** The session stays good. */
+  /** Ends the connection. The session stays good, and requests can still be sent. */
   disconnect(): void {
     this.#core.link.stop();
-    this.#core.http.close();
+    for (const given of [...this.#connecting]) given();
     if (this.#saving) {
       clearTimeout(this.#saving);
       this.#saving = undefined;
       this.emit("session", this.exportSession());
     }
+  }
+
+  /** A listener that throws is a mistake of whoever uses this, and must not cost them the rest of a frame. */
+  #tell<Name extends keyof ZaloEvents>(name: Name, ...about: ZaloEvents[Name]): void {
+    guarded(() => (this.emit as (name: string, ...about: unknown[]) => boolean)(name, ...about));
   }
 
   #isNew(key: string): boolean {
@@ -265,13 +286,13 @@ export class Zalo extends EventEmitter<ZaloEvents> {
   }
 
   async #take(frame: Frame, how: Arrival): Promise<void> {
-    this.emit("frame", frame);
+    this.#tell("frame", frame);
     const data = frame.body?.data;
     const own = this.id;
     if (await this.encrypted.hear(frame.cmd, data)) return;
     if (SEALED.includes(frame.cmd)) for (const entry of [...listOf(data?.msgs), ...listOf(data?.groupMsgs)]) entry.isE2EE = 1;
     for (const control of readControls(data)) this.#hear(control);
-    for (const typing of readTyping(data, own)) this.emit("typing", typing);
+    for (const typing of readTyping(data, own)) this.#tell("typing", typing);
     for (const entry of readEntries(data, own)) {
       if (entry.is === "message") {
         const { message } = entry;
@@ -282,31 +303,31 @@ export class Zalo extends EventEmitter<ZaloEvents> {
         if (how === "history" && known.has(`m ${key}`)) continue;
         if (!this.#isNew(`${how === "history" ? "o" : "m"} ${key}`)) continue;
         if (message.content.kind === "unsupported" && message.content.why === "sealed") await this.encrypted.openMessage(message);
-        this.emit(how === "history" ? "old-message" : "message", message);
+        this.#tell(how === "history" ? "old-message" : "message", message);
       } else if (entry.is === "recall") {
         const { recall } = entry;
-        if (this.#isNew(`r ${recall.thread.type}/${recall.thread.id}/${recall.id}/${recall.clientId}`)) this.emit("recall", recall);
-      } else this.emit("delete", entry.deletion);
+        if (this.#isNew(`r ${recall.thread.type}/${recall.thread.id}/${recall.id}/${recall.clientId}`)) this.#tell("recall", recall);
+      } else this.#tell("delete", entry.deletion);
     }
     for (const reaction of readReactions(data, own)) {
-      if (this.#isNew(`e ${reaction.messageId}/${reaction.senderId}/${reaction.icon}/${reaction.timestamp}`)) this.emit("reaction", reaction);
+      if (this.#isNew(`e ${reaction.messageId}/${reaction.senderId}/${reaction.icon}/${reaction.timestamp}`)) this.#tell("reaction", reaction);
     }
     const receipts = readReceipts(frame.cmd, frame.sub, data, own);
-    for (const receipt of receipts.delivered) this.emit("delivered", receipt);
-    for (const receipt of receipts.seen) this.emit("seen", receipt);
-    for (const receipt of receipts.read) this.emit("read", receipt);
+    for (const receipt of receipts.delivered) this.#tell("delivered", receipt);
+    for (const receipt of receipts.seen) this.#tell("seen", receipt);
+    for (const receipt of receipts.read) this.#tell("read", receipt);
   }
 
   #hear(control: Control): void {
-    for (const ear of [...this.#ears]) ear(control);
-    this.emit("control", control);
+    for (const ear of [...this.#ears]) guarded(() => ear(control));
+    this.#tell("control", control);
     const { type, act } = control;
     // What two people have pinned is said to be about friends, but it is not.
-    if (act.startsWith("pin_") || ["reminder", "_topic", "_board"].some((part) => act.includes(part))) this.emit("board", control);
-    else if (type === "fr") this.emit("friend", control);
+    if (act.startsWith("pin_") || ["reminder", "_topic", "_board"].some((part) => act.includes(part))) this.#tell("board", control);
+    else if (type === "fr") this.#tell("friend", control);
     else if (type === "group") {
       const change = readGroupChange(control);
-      if (change) this.emit("group", change);
-    } else if (ARRANGING.includes(type)) this.emit("conversation", control);
+      if (change) this.#tell("group", change);
+    } else if (ARRANGING.includes(type)) this.#tell("conversation", control);
   }
 }

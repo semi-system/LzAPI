@@ -142,14 +142,12 @@ Signalling, the relay, RTP, reports and the order of packets, for two people and
 - `tsc` builds it, and `node --test` runs the tests.
 - Apache-2.0, like Semlz. Other libraries were only compared by their lists of functions; none of their code is used.
 
-Node is not installed on this computer. It goes into WSL, where the other tools are.
-
 ## Tests
 
 1. **Vectors:** the known values from the tests of `im-crypto`.
 2. **Contract:** every sample goes through the parsers, and a request built by a ready-made function has the form of its sample.
 3. **From end to end:** against `im-testserver`, which has users, queues, a phone, encrypted conversations and a relay. It is a library without a program, so `test/server` gets a small Rust program around it that takes commands over a local port. It needs Rust, so these tests are a command of their own. The hosts of the test server are allowed only through an internal option.
-4. **With the real service:** never automatic. Only with the test account, from a numbered list that was approved before, and deleting only what the test itself has created. What works gets a `seen` date.
+4. **With the real service:** never automatic. Only with an account made for tests, from a list that was agreed on before, and deleting only what the test itself has created. What works gets a `seen` date.
 
 ## Order
 
@@ -163,7 +161,7 @@ Each step ends with something that can be used, and has a plan of its own.
 
 ## Where it lives
 
-A git repository of its own in `LzAPI`. `package.json` has `private: true`, and nothing goes to npm or GitHub until the owner says so. Code, comments and documentation are in English, with a README in Vietnamese as well.
+In a repository of its own, https://github.com/semi-system/LzAPI. `package.json` has `private: true`, because it is not on npm yet. Code, comments and documentation are in English, with a README in Vietnamese as well.
 
 The documentation says that the package is unofficial, that Zalo can change the protocol at any time, and that an account may be locked for using it.
 

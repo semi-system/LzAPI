@@ -481,8 +481,7 @@ export class Call extends EventEmitter<CallEvents> {
     if (isOurs && hadReached) this.#way?.leave();
     this.#way?.close();
     const rang = this.#hasRung || this.#state === "ringing";
-    this.#step("over");
-    this.emit("end", why);
+    this.#state = "over";
     this.#over(this);
     const { room } = this.#about;
     const told: Promise<unknown>[] = [];
@@ -499,6 +498,9 @@ export class Call extends EventEmitter<CallEvents> {
       if (!room) told.push(ask(this.#core, "voicecall.logendcall", { call_id: this.id, partner_id: this.userId, status, logdata: "{}", duration: seconds, role: !this.isIncoming }));
       else if (!this.isIncoming) told.push(this.#say("voicecall.group.finish", { callType: this.#kind, data: "", duration: seconds, hostCall: room.host, partners: JSON.stringify(invited), status, joinTime: this.#since }));
     }
+    // Only now, so that a listener that throws does not leave the other side waiting.
+    this.emit("state", "over");
+    this.emit("end", why);
     await Promise.allSettled(told);
   }
 

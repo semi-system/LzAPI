@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { REACTIONS, Zalo, type ZaloError, group, user } from "../../src/index.ts";
+import { MemoryStore, REACTIONS, Zalo, type ZaloError, group, user } from "../../src/index.ts";
 import { at, next, signIn, signedIn } from "./client.ts";
 import { until } from "./server.ts";
 
@@ -163,6 +163,45 @@ test("what was missed comes once, and is no news the first time", async (context
   fresh.on("old-message", ({ content }) => content.kind === "text" && old.push(content.text));
   await fresh.connect();
   await until(() => old.length === 3);
+});
+
+test("a listener that throws does not cost the others anything", async (context) => {
+  const { server, zalo } = await signedIn(context);
+  const thrown: unknown[] = [];
+  const others = process.listeners("uncaughtException");
+  process.removeAllListeners("uncaughtException");
+  process.on("uncaughtException", (error) => thrown.push(error));
+  context.after(() => {
+    process.removeAllListeners("uncaughtException");
+    for (const other of others) process.on("uncaughtException", other);
+  });
+  const texts: string[] = [];
+  zalo.on("message", ({ content }) => {
+    if (content.kind === "text") texts.push(content.text);
+    throw new Error("a mistake");
+  });
+  for (const text of ["một", "hai"]) await server.do("push", "7", "8", text);
+  await until(() => texts.length === 2 && thrown.length === 2);
+});
+
+test("connecting, giving up, and connecting again at once", async (context) => {
+  const { server, zalo } = await signedIn(context);
+  zalo.disconnect();
+  assert.equal(zalo.isConnected, false);
+  const given = zalo.connect();
+  zalo.disconnect();
+  await assert.rejects(given, (error: ZaloError) => error.code === "cancelled");
+  for (let n = 0; n < 3; n++) {
+    zalo.disconnect();
+    await zalo.connect();
+  }
+  // This goes over the new connection.
+  const voice = next(zalo, "message", ({ content }) => content.kind === "file");
+  await zalo.messages.sendFile(user("8"), { name: "a.txt", bytes: Buffer.from("a") });
+  await voice;
+  await zalo.encrypted.use(new MemoryStore());
+  await zalo.encrypted.becomeKnown();
+  await until(async () => (await server.do("open_sockets", "7")) === 1, "a single connection");
 });
 
 test("a lost answer is told, and nothing is sent twice", async (context) => {

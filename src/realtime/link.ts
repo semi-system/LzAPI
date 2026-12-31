@@ -88,7 +88,8 @@ export class Link {
   stop(): void {
     this.#running?.abort();
     this.#running = undefined;
-    this.#socket?.close();
+    this.#isOnline = false;
+    this.#socket = undefined;
     this.#outbox = [];
     for (const [name, asked] of this.#asked) {
       clearTimeout(asked.timer);
@@ -141,9 +142,10 @@ export class Link {
     let wait = FIRST_WAIT_MS;
     for (let attempt = 0; !signal.aborted; attempt++) {
       const { end, onlineMs } = await this.#connect(attempt, signal);
+      // Then there may be another connection already.
+      if (signal.aborted) return this.#events.offline("closed", undefined);
       this.#isOnline = false;
       this.#socket = undefined;
-      if (signal.aborted) return this.#events.offline("closed", undefined);
       if (end === "expired") {
         this.#running = undefined;
         return this.#events.offline(end, undefined);

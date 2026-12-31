@@ -258,12 +258,14 @@ class Transfer {
     const { signal } = this.#options;
     if (this.#news.length === 0 && !signal?.aborted) {
       await new Promise<void>((resolve) => {
-        const timer = setTimeout(resolve, Math.max(0, until - Date.now()));
-        signal?.addEventListener("abort", () => resolve(), { once: true });
-        this.#wake = () => {
+        const done = () => {
           clearTimeout(timer);
+          signal?.removeEventListener("abort", done);
           resolve();
         };
+        const timer = setTimeout(done, Math.max(0, until - Date.now()));
+        signal?.addEventListener("abort", done, { once: true });
+        this.#wake = done;
       });
       this.#wake = undefined;
     }

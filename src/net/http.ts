@@ -239,11 +239,6 @@ export class HttpClient {
       ...(this.#options.agent && { agent: this.#options.agent }),
     });
   }
-
-  /** Ends idle connections. */
-  close(): void {
-    if (!this.#options.agent) this.#agent.destroy();
-  }
 }
 
 export interface Download {

@@ -25,7 +25,7 @@ await zalo.connect();
 
 Node 22.15 or later. ES modules; `require("lzapi")` works too. It does not run in browsers.
 
-The package is not on npm yet. Build it with `npm install && npm pack`, and install the file that comes out.
+The package is not on npm yet. Clone this repository, build it with `npm install && npm pack`, and install the file that comes out.
 
 ## Signing in, and staying signed in
 
