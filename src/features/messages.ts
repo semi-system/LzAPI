@@ -67,17 +67,19 @@ export class Messages {
    * Sends a text. An error with the code `no-reply` means that it may have been sent, so nothing is ever sent a second
    * time by itself.
    */
-  send(thread: Thread, text: string, options: TextOptions = {}): Promise<Sent> {
+  async send(thread: Thread, text: string, options: TextOptions = {}): Promise<Sent> {
     if (!text.trim()) throw invalid("there is nothing to say");
     return this.#post(thread, { kind: "text", text, styles: options.styles ?? [] }, options);
   }
 
-  reply(message: MessageRef, text: string, options: Omit<TextOptions, "quote"> = {}): Promise<Sent> {
+  async reply(message: MessageRef, text: string, options: Omit<TextOptions, "quote"> = {}): Promise<Sent> {
     return this.send(message.thread, text, { ...options, quote: message });
   }
 
-  async sendPhoto(thread: Thread, file: FileInput, options: SendOptions & UploadOptions & { caption?: string } = {}): Promise<Sent> {
+  /** `thumb` is a small version, which only encrypted conversations need: the service makes it otherwise. */
+  async sendPhoto(thread: Thread, file: FileInput, options: SendOptions & UploadOptions & { caption?: string; thumb?: FileInput } = {}): Promise<Sent> {
     const { content, upload } = await this.#photo(thread, file, options.caption ?? "", options);
+    if (options.thumb) content.thumb = upload.thumb = (await this.#media.uploadPhoto(thread, options.thumb, this.#sealing(thread, "normal"))).url;
     return this.#post(thread, content, options, upload);
   }
 
@@ -131,12 +133,12 @@ export class Messages {
     return this.#post(thread, content, options, { ...upload, thumb: picture.url });
   }
 
-  sendSticker(thread: Thread, sticker: Sticker, options: SendOptions = {}): Promise<Sent> {
+  async sendSticker(thread: Thread, sticker: Sticker, options: SendOptions = {}): Promise<Sent> {
     return this.#post(thread, { kind: "sticker", sticker, url: stickerUrl(sticker.id) }, options);
   }
 
   /** A moving picture that is at the service, such as one of `stickers.searchGifs`. */
-  sendGif(thread: Thread, gif: { url: string; thumb: string; width: number; height: number }, options: SendOptions = {}): Promise<Sent> {
+  async sendGif(thread: Thread, gif: { url: string; thumb: string; width: number; height: number }, options: SendOptions = {}): Promise<Sent> {
     return this.#post(thread, { kind: "gif", ...gif }, options);
   }
 
@@ -157,7 +159,7 @@ export class Messages {
   }
 
   /** Sends the same content once more, without uploading it again. Sealed files and what only the service can write cannot be passed on. */
-  forward(message: Message, thread: Thread, options: SendOptions = {}): Promise<Sent> {
+  async forward(message: Message, thread: Thread, options: SendOptions = {}): Promise<Sent> {
     const { content } = message;
     if (content.kind === "contact" && content.userId) return this.sendContact(thread, { id: content.userId, name: content.name, thumb: content.thumb }, options);
     if (content.kind === "file" && !content.checksum) throw invalid("this file came without what it takes to pass it on");

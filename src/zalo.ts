@@ -4,9 +4,11 @@ import { type QrLoginOptions, loginWithQr } from "./auth/qr.ts";
 import { refresh } from "./auth/signed.ts";
 import type { Core } from "./core.ts";
 import { ZaloError } from "./errors.ts";
+import { listOf } from "./json.ts";
 import { Boards } from "./features/boards.ts";
 import { Business, QuickMessages } from "./features/business.ts";
 import { Conversations } from "./features/conversations.ts";
+import { Encrypted } from "./features/encrypted.ts";
 import { Friends } from "./features/friends.ts";
 import { Groups } from "./features/groups.ts";
 import { Media } from "./features/media.ts";
@@ -72,6 +74,8 @@ export interface ZaloEvents {
   session: [session: SavedSession];
 }
 
+/** What comes with these is sealed, also where the messages themselves do not say so. */
+const SEALED = [513, 514, 515, 535, 551, 552, 713, 715];
 const ARRANGING = ["pinned_convers", "mute", "label_convers", "mark_unread", "archived_chat", "my_settings"];
 const SAVE_AFTER_MS = 1_000;
 
@@ -79,6 +83,7 @@ const SAVE_AFTER_MS = 1_000;
 export class Zalo extends EventEmitter<ZaloEvents> {
   readonly media: Media;
   readonly messages: Messages;
+  readonly encrypted: Encrypted;
   readonly friends: Friends;
   readonly groups: Groups;
   /** Polls, notes, reminders and pinned messages. */
@@ -125,6 +130,11 @@ export class Zalo extends EventEmitter<ZaloEvents> {
     };
     this.media = new Media(this.#core);
     this.messages = new Messages(this.#core, this.media);
+    this.encrypted = new Encrypted(this.#core);
+    this.messages.sealer = {
+      isSealed: (thread) => this.encrypted.isWith(thread),
+      send: (message) => (this.encrypted.isWith(message.thread) ? this.encrypted.send(message) : undefined),
+    };
     this.friends = new Friends(this.#core);
     this.groups = new Groups(this.#core);
     this.boards = new Boards(this.#core);
@@ -247,12 +257,16 @@ export class Zalo extends EventEmitter<ZaloEvents> {
     this.emit("frame", frame);
     const data = frame.body?.data;
     const own = this.id;
+    if (await this.encrypted.hear(frame.cmd, data)) return;
+    if (SEALED.includes(frame.cmd)) for (const entry of [...listOf(data?.msgs), ...listOf(data?.groupMsgs)]) entry.isE2EE = 1;
     for (const control of readControls(data)) this.#hear(control);
     for (const typing of readTyping(data, own)) this.emit("typing", typing);
     for (const entry of readEntries(data, own)) {
       if (entry.is === "message") {
         const { message } = entry;
-        if (this.#isNew(`m ${message.thread.type}/${message.thread.id}/${message.id}`)) this.emit(live ? "message" : "old-message", message);
+        if (!this.#isNew(`m ${message.thread.type}/${message.thread.id}/${message.id}`)) continue;
+        if (message.content.kind === "unsupported" && message.content.why === "sealed") await this.encrypted.openMessage(message);
+        this.emit(live ? "message" : "old-message", message);
       } else if (entry.is === "recall") {
         const { recall } = entry;
         if (this.#isNew(`r ${recall.thread.type}/${recall.thread.id}/${recall.id}/${recall.clientId}`)) this.emit("recall", recall);

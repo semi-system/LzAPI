@@ -102,15 +102,16 @@ export class Media {
   async #upload(thread: Thread, toUser: "message.photo_original.upload" | "message.asyncfile.upload", toGroup: "group.photo_original.upload" | "group.asyncfile.upload", file: FileInput, options: UploadOptions & Sealing) {
     let source = await openSource(file);
     try {
-      let key = "";
+      const clientId = this.#core.session.nextClientId();
+      const { name, size } = source;
+      let [key, plainSum, sentName] = ["", "", name];
       if (options.seal) {
         const sealed = await whole(source, true);
-        await source.close();
-        key = sealed.key;
-        source = await openSource({ name: source.name, bytes: sealed.bytes });
+        ({ key, plainSum } = sealed);
+        // Its name says a lot. Whoever gets it finds the right one among what is sealed.
+        sentName = `${clientId}.${/\.([^.]+)$/.exec(name)?.[1] ?? "bin"}`;
+        source = await openSource({ name: sentName, bytes: sealed.bytes });
       }
-      const { name, size } = source;
-      const clientId = this.#core.session.nextClientId();
       const totalChunk = Math.ceil(size / PIECE);
       const hash = createHash("md5");
       let answer: Loose;
@@ -118,13 +119,13 @@ export class Media {
         const bytes = await source.piece((chunkId - 1) * PIECE);
         hash.update(bytes);
         const params = {
-          totalChunk, fileName: name, clientId, totalSize: size, isE2EE: options.seal ? 1 : 0, jxl: 0, chunkId,
+          totalChunk, fileName: sentName, clientId, totalSize: size, isE2EE: options.seal ? 1 : 0, jxl: 0, chunkId,
           ...(options.eeType && { eeType: options.eeType }),
         };
-        answer = await this.#piece(thread, toUser, toGroup, params, name, bytes);
+        answer = await this.#piece(thread, toUser, toGroup, params, sentName, bytes);
         options.onProgress?.(Math.min(size, chunkId * PIECE), size);
       }
-      return { answer, name, size, checksum: hash.digest("hex"), key, clientId: String(clientId) };
+      return { answer, name, size, checksum: plainSum || hash.digest("hex"), key, clientId: String(clientId) };
     } finally {
       await source.close();
     }
@@ -190,12 +191,13 @@ function readReady(kind: "file_done" | "voice_aac_success") {
 
 const withKey = (address: string, key: string) => (key ? `${address}?e2esession=${key}` : address);
 
-async function whole(source: Source, seal = false): Promise<{ bytes: Uint8Array; key: string }> {
+async function whole(source: Source, seal = false): Promise<{ bytes: Uint8Array; key: string; plainSum: string }> {
   const parts: Uint8Array[] = [];
   for (let from = 0; from < source.size; from += PIECE) parts.push(await source.piece(from));
   await source.close();
   const bytes = Buffer.concat(parts);
-  return seal ? sealFile(bytes) : { bytes, key: "" };
+  const plainSum = createHash("md5").update(bytes).digest("hex");
+  return { ...(seal ? sealFile(bytes) : { bytes, key: "" }), plainSum };
 }
 
 async function openSource(file: FileInput): Promise<Source> {

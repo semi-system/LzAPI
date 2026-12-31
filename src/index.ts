@@ -4,6 +4,7 @@ export { Zalo, type ZaloEvents, type ZaloOptions } from "./zalo.ts";
 export type { Captcha, PasswordLoginOptions, ResetPasswordOptions } from "./auth/password.ts";
 export type { QrCode, QrLoginOptions } from "./auth/qr.ts";
 export type { Device, Profile, SavedSession } from "./net/session.ts";
+export { FolderStore, MemoryStore, type SecretStore } from "./store.ts";
 export { newDevice } from "./net/session.ts";
 export type { Answer, EndpointName, FilePart, Params } from "./net/caller.ts";
 export type { Frame } from "./net/frames.ts";
