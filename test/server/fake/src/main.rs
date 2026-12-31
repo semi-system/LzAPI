@@ -2,6 +2,7 @@
 //! answered with a line of JSON. It ends with its input.
 
 use std::io::{BufRead, Write};
+use std::sync::atomic::{AtomicU32, Ordering};
 
 use im_testserver::{PhoneSays, TestServer};
 use serde_json::{Value, json};
@@ -15,6 +16,20 @@ fn main() {
         let order: Value = serde_json::from_str(&line).expect("an order in JSON");
         say(&obey(&server, &order));
     }
+}
+
+/// What the relay has seen.
+fn about(server: &TestServer) -> Value {
+    let relay = server.relay();
+    let count = |counter: &AtomicU32| counter.load(Ordering::SeqCst);
+    let seen = relay.seen.lock().unwrap();
+    let seen: Vec<_> = seen.iter().map(|picture| json!([picture.bytes.len(), picture.is_whole])).collect();
+    json!({
+        "registered": count(&relay.registered), "sounds": count(&relay.sounds), "reports": count(&relay.reports),
+        "acknowledged": count(&relay.acknowledged), "left": count(&relay.left), "wholes": count(&relay.wholes),
+        "pictureReports": count(&relay.picture_reports), "offered": count(&relay.offered),
+        "wanted": *relay.wanted.lock().unwrap(), "seen": seen, "camera": relay.camera_is_on.load(Ordering::SeqCst),
+    })
 }
 
 fn say(answer: &Value) {
@@ -102,6 +117,25 @@ fn obey(server: &TestServer, order: &Value) -> Value {
         "call_group" => server.call_group(text(0), text(1), [text(2), text(3)], short(4)),
         "tell_of_call" => server.tell_of_call(text(0), text(1), &with[2]),
         "refuse_calls" => server.refuse_calls(text(0)),
+        "relay" => return about(server),
+        "tell_room" => server.relay().tell_room(short(0), &[short(0), short(1)]),
+        "tell_left" => server.relay().tell_left(short(0), u8::try_from(number(1)).unwrap()),
+        "relay_is" => {
+            let relay = server.relay();
+            let what = match text(0) {
+                "silent" => &relay.is_silent,
+                "refusing" => &relay.refuses,
+                "losing" => &relay.loses,
+                _ => &relay.wants_whole,
+            };
+            what.store(yes(1), Ordering::SeqCst);
+        }
+        // Pictures of these sizes, one after the other.
+        "film" => {
+            let sizes = with[0].as_array().into_iter().flatten().filter_map(Value::as_u64);
+            let picture = |size| [&[0, 0, 0, 1][..], &vec![0x65; usize::try_from(size).unwrap()]].concat();
+            *server.relay().camera.lock().unwrap() = sizes.map(picture).collect();
+        }
         unknown => panic!("nobody knows how to {unknown}"),
     }
     Value::Null

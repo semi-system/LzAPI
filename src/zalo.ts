@@ -2,11 +2,13 @@ import { EventEmitter } from "node:events";
 import { type CaptchaOptions, type PasswordLoginOptions, type ResetPasswordOptions, loginWithPassword, resetPassword } from "./auth/password.ts";
 import { type QrLoginOptions, loginWithQr } from "./auth/qr.ts";
 import { refresh } from "./auth/signed.ts";
+import type { Address } from "./call/way.ts";
 import type { Core } from "./core.ts";
 import { ZaloError } from "./errors.ts";
 import { listOf } from "./json.ts";
 import { Boards } from "./features/boards.ts";
 import { Business, QuickMessages } from "./features/business.ts";
+import { type Call, Calls } from "./features/calls.ts";
 import { Conversations } from "./features/conversations.ts";
 import { Encrypted } from "./features/encrypted.ts";
 import { Friends } from "./features/friends.ts";
@@ -35,6 +37,7 @@ export interface ZaloOptions {
 
 /** How tests reach a server on this machine. Not for anything else. */
 export const TEST_SERVER = Symbol("test server");
+export const TEST_RELAY = Symbol("test relay");
 
 export interface ZaloEvents {
   /** A new message, also one that we have sent ourselves. */
@@ -52,6 +55,8 @@ export interface ZaloEvents {
   /** We have read something on another device. */
   read: [receipt: Receipt];
   typing: [typing: Typing];
+  /** Somebody calls. Nobody is told that it rings here until `ring`, and nothing is sent to a relay until `accept`. */
+  call: [call: Call];
   /** Something about a group or its members is not what it was. */
   group: [change: GroupChange];
   /** Friends or requests are not what they were. */
@@ -84,6 +89,7 @@ const SAVE_AFTER_MS = 1_000;
 export class Zalo extends EventEmitter<ZaloEvents> {
   readonly media: Media;
   readonly messages: Messages;
+  readonly calls: Calls;
   readonly encrypted: Encrypted;
   /** Older messages from the phone, and a backup for it. */
   readonly history: History;
@@ -101,7 +107,7 @@ export class Zalo extends EventEmitter<ZaloEvents> {
   readonly #ears = new Set<(control: Control) => void>();
   #saving: NodeJS.Timeout | undefined;
 
-  private constructor(http: HttpClient, session: Session) {
+  private constructor(http: HttpClient, session: Session, options: ZaloOptions) {
     super();
     const link = new Link(http, session, {
       online: () => this.emit("connected"),
@@ -138,6 +144,7 @@ export class Zalo extends EventEmitter<ZaloEvents> {
       isSealed: (thread) => this.encrypted.isWith(thread),
       send: (message) => (this.encrypted.isWith(message.thread) ? this.encrypted.send(message) : undefined),
     };
+    this.calls = new Calls(this.#core, (call) => this.emit("call", call), (options as { [TEST_RELAY]?: Address })[TEST_RELAY]);
     this.history = new History(this.#core);
     this.friends = new Friends(this.#core);
     this.groups = new Groups(this.#core);
@@ -160,28 +167,28 @@ export class Zalo extends EventEmitter<ZaloEvents> {
   static async loginWithQR(options: QrLoginOptions & ZaloOptions): Promise<Zalo> {
     const { http, session } = Zalo.#prepare(options);
     await loginWithQr(http, session, options);
-    return new Zalo(http, session);
+    return new Zalo(http, session, options);
   }
 
   /** Signs in with a phone number and a password. The service may want a QR code anyway, with `serverCode` 18077. */
   static async loginWithPassword(options: PasswordLoginOptions & CaptchaOptions & ZaloOptions): Promise<Zalo> {
     const { http, session } = Zalo.#prepare(options);
     await loginWithPassword(http, session, options);
-    return new Zalo(http, session);
+    return new Zalo(http, session, options);
   }
 
   /** Sets a new password for a forgotten one, and signs in with it. Not tried with a real number yet. */
   static async resetPassword(options: ResetPasswordOptions & ZaloOptions): Promise<Zalo> {
     const { http, session } = Zalo.#prepare(options);
     await resetPassword(http, session, options);
-    return new Zalo(http, session);
+    return new Zalo(http, session, options);
   }
 
   /** Goes on with a session that was saved. Fails with `session-expired` if it is over. */
   static async resume(saved: SavedSession, options: Omit<ZaloOptions, "device" | "profile"> = {}): Promise<Zalo> {
     const { http } = Zalo.#prepare({ ...options, ...(saved?.profile && { profile: saved.profile }) });
     const session = Session.restore(saved);
-    const zalo = new Zalo(http, session);
+    const zalo = new Zalo(http, session, options);
     // The servers may have changed.
     await zalo.refresh();
     return zalo;

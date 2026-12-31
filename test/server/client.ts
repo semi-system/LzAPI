@@ -1,9 +1,12 @@
 import type { TestContext } from "node:test";
 import { Zalo, type ZaloEvents, type ZaloOptions } from "../../src/index.ts";
-import { TEST_SERVER } from "../../src/zalo.ts";
+import { TEST_RELAY, TEST_SERVER } from "../../src/zalo.ts";
 import { FakeServer } from "./server.ts";
 
-export const at = (server: FakeServer): ZaloOptions => ({ [TEST_SERVER]: server.url, profile: { userAgent: "TestAgent/1" } }) as ZaloOptions;
+export function at(server: FakeServer): ZaloOptions {
+  const [host, port] = server.relay.split(":");
+  return { [TEST_SERVER]: server.url, [TEST_RELAY]: { host, port: Number(port) }, profile: { userAgent: "TestAgent/1" } } as ZaloOptions;
+}
 
 /** The user 7, who knows An (8) and Bình (10) and is in the group 90, signed in and connected. */
 export async function signedIn(context: TestContext) {

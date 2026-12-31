@@ -13,6 +13,8 @@ export { type FileInput, type Upload, imageSize } from "./features/media.ts";
 export type { LinkPreview, SendOptions, Sent, TextOptions } from "./features/messages.ts";
 export type { Note, Pin, Poll, PollOption, PollRules, Reminder, Repeat } from "./features/boards.ts";
 export type { AutoReply, Product, QuickMessage } from "./features/business.ts";
+export type { Picture } from "./call/picture.ts";
+export { Call, type CallEnd, type CallEvents, type CallState, type Partner } from "./features/calls.ts";
 export type { Label } from "./features/conversations.ts";
 export type { FriendRequest, Person, Suggestion } from "./features/friends.ts";
 export type { Group, GroupSettings, Invitation, Member, Role } from "./features/groups.ts";
