@@ -20,7 +20,7 @@ import { type Answer, Caller, type EndpointName, type FilePart, type Params } fr
 import { HttpClient, type HttpOptions, LOOPBACK } from "./net/http.ts";
 import type { Frame } from "./net/frames.ts";
 import { DESKTOP, type Device, type Profile, type SavedSession, Session, newDevice } from "./net/session.ts";
-import { Link, type LinkEnd } from "./realtime/link.ts";
+import { type Arrival, Link, type LinkEnd } from "./realtime/link.ts";
 import { readControls, readEntries, readGroupChange, readReactions, readReceipts, readTyping } from "./realtime/parse.ts";
 
 export interface ZaloOptions {
@@ -38,7 +38,7 @@ export const TEST_SERVER = Symbol("test server");
 export interface ZaloEvents {
   /** A new message, also one that we have sent ourselves. */
   message: [message: Message];
-  /** One from before this device was signed in, or that was already read when it was. */
+  /** One that the service still had when this device was connected for the first time. */
   "old-message": [message: Message];
   recall: [recall: Recall];
   /** Deleted on another device of ours. */
@@ -109,7 +109,7 @@ export class Zalo extends EventEmitter<ZaloEvents> {
           this.emit("disconnected", why, retryMs);
         }
       },
-      frame: (frame, live) => this.#take(frame, live),
+      frame: (frame, how) => this.#take(frame, how),
       moved: () => this.#core.changed(),
     });
     this.#core = {
@@ -253,7 +253,7 @@ export class Zalo extends EventEmitter<ZaloEvents> {
     return isNew;
   }
 
-  async #take(frame: Frame, live: boolean): Promise<void> {
+  async #take(frame: Frame, how: Arrival): Promise<void> {
     this.emit("frame", frame);
     const data = frame.body?.data;
     const own = this.id;
@@ -264,9 +264,14 @@ export class Zalo extends EventEmitter<ZaloEvents> {
     for (const entry of readEntries(data, own)) {
       if (entry.is === "message") {
         const { message } = entry;
-        if (!this.#isNew(`m ${message.thread.type}/${message.thread.id}/${message.id}`)) continue;
+        const key = `${message.thread.type}/${message.thread.id}/${message.id}`;
+        const { known } = this.#core.session;
+        // One that comes just while the history is read is there as well, and is news all the same.
+        if (how !== "pushed" && known.has(`o ${key}`)) continue;
+        if (how === "history" && known.has(`m ${key}`)) continue;
+        if (!this.#isNew(`${how === "history" ? "o" : "m"} ${key}`)) continue;
         if (message.content.kind === "unsupported" && message.content.why === "sealed") await this.encrypted.openMessage(message);
-        this.emit(live ? "message" : "old-message", message);
+        this.emit(how === "history" ? "old-message" : "message", message);
       } else if (entry.is === "recall") {
         const { recall } = entry;
         if (this.#isNew(`r ${recall.thread.type}/${recall.thread.id}/${recall.id}/${recall.clientId}`)) this.emit("recall", recall);

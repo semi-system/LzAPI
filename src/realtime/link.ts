@@ -29,12 +29,17 @@ const EMPTY = "0";
 
 export type LinkEnd = "lost" | "woke" | "elsewhere" | "expired" | "closed";
 
+export type Arrival = "pushed" | "missed" | "history";
+
 export interface LinkEvents {
   online(): void;
   /** `retryMs` is missing if it does not try again. */
   offline(why: LinkEnd, retryMs: number | undefined): void;
-  /** Called for one frame after the other. `live` is false for what was there before the first connection ever. */
-  frame(frame: Frame, live: boolean): void | Promise<void>;
+  /**
+   * Called for one frame after the other. `pushed` came by itself, `missed` was asked for, and `history` was there before
+   * the first connection ever.
+   */
+  frame(frame: Frame, how: Arrival): void | Promise<void>;
   /** Up to where the queues were read has changed. */
   moved(): void;
 }
@@ -274,7 +279,7 @@ export class Link {
   async #take(socket: WebSocket, pulls: Map<string, Pull>, frame: Frame): Promise<void> {
     const queue = `${frame.cmd}/${frame.sub}`;
     const pull = pulls.get(queue);
-    await this.#events.frame(frame, !pull?.history);
+    await this.#events.frame(frame, !pull ? "pushed" : pull.history ? "history" : "missed");
     if (!pull) return;
     // Only answers to our own requests move a cursor, and only after their content was handed on.
     const { cursors } = this.#session;
