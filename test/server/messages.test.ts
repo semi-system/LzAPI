@@ -57,7 +57,8 @@ test("pictures, files, recordings and films", async (context) => {
   const bytes = Buffer.alloc(5_000_000, "đ");
   const progress: number[] = [];
   const file = next(zalo, "message", ({ content }) => content.kind === "file");
-  await zalo.messages.sendFile(user("8"), { name: "tệp.txt", bytes }, { onProgress: (sent) => progress.push(sent) });
+  const sent = await zalo.messages.sendFile(user("8"), { name: "tệp.txt", bytes }, { onProgress: (sent) => progress.push(sent) });
+  assert.deepEqual([(await file).id, (await file).clientId], [sent.id, sent.clientId]);
   const got = (await file).content;
   assert.ok(got.kind === "file");
   assert.deepEqual([got.name, got.size, got.checksum.length], ["tệp.txt", bytes.length, 32]);

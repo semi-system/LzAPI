@@ -67,7 +67,7 @@ async function account(context: TestContext, answers: Record<string, Loose> = {}
   context.after(() => server.close());
   const services = Object.fromEntries([...new Set([...samples.values()].map(({ request }) => request.service))].map((service) => [service, [address]]));
   const saved: SavedSession = {
-    version: 1, uid: UID, name: "", notesId: undefined, key: KEY, cookies: "zpw_sek=x", device: { id: "device", firstLaunchMs: 1 },
+    version: 1, uid: UID, name: "A", notesId: undefined, key: KEY, cookies: "zpw_sek=x", device: { id: "device", firstLaunchMs: 1 },
     profile: { type: 23, version: 690, userAgent: "x", computerName: "PC" }, auth: address, sockets: ["ws://127.0.0.1:1/"], services, cursors: {}, known: [],
   };
   // `resume` asks for the details of the session, which this service does not have.

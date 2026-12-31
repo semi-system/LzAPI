@@ -114,7 +114,7 @@ export class Business {
     await ask(this.#core, "prodcatalog.catalog.register", { enable: on ? 1 : 0 });
   }
 
-  /** All catalogues, as the service sends them. */
+  /** All catalogues, as the service sends them. Refused with 113 for the account that it was tried with. */
   async catalogs(): Promise<unknown[]> {
     return this.#pages((page) => ask(this.#core, "prodcatalog.catalog.list", { version_list_catalog: 0, limit: 20, last_product_id: -1, page }));
   }

@@ -180,21 +180,21 @@ export class Zalo extends EventEmitter<ZaloEvents> {
   static async loginWithQR(options: QrLoginOptions & ZaloOptions): Promise<Zalo> {
     const { http, session } = Zalo.#prepare(options);
     await loginWithQr(http, session, options);
-    return new Zalo(http, session, options);
+    return new Zalo(http, session, options).#named();
   }
 
   /** Signs in with a phone number and a password. The service may want a QR code anyway, with `serverCode` 18077. */
   static async loginWithPassword(options: PasswordLoginOptions & CaptchaOptions & ZaloOptions): Promise<Zalo> {
     const { http, session } = Zalo.#prepare(options);
     await loginWithPassword(http, session, options);
-    return new Zalo(http, session, options);
+    return new Zalo(http, session, options).#named();
   }
 
   /** Sets a new password for a forgotten one, and signs in with it. Not tried with a real number yet. */
   static async resetPassword(options: ResetPasswordOptions & ZaloOptions): Promise<Zalo> {
     const { http, session } = Zalo.#prepare(options);
     await resetPassword(http, session, options);
-    return new Zalo(http, session, options);
+    return new Zalo(http, session, options).#named();
   }
 
   /** Goes on with a session that was saved. Fails with `session-expired` if it is over. */
@@ -204,7 +204,18 @@ export class Zalo extends EventEmitter<ZaloEvents> {
     const zalo = new Zalo(http, session, options);
     // The servers may have changed.
     await zalo.refresh();
-    return zalo;
+    return zalo.#named();
+  }
+
+  /** The details of a session no longer say what the account is called, so the profile has to. */
+  async #named(): Promise<this> {
+    const { session } = this.#core;
+    if (!session.name) {
+      // Being signed in matters more than the name.
+      session.name = await this.profile.me().then(({ name }) => name, () => "");
+      if (session.name) this.#core.changed();
+    }
+    return this;
   }
 
   /** The id of this account. */

@@ -45,6 +45,7 @@ export type Content =
   | ({ kind: "sticker"; url: string } & { sticker: Sticker })
   /** `checksum` is an MD5, and empty if it did not come along. */
   | { kind: "file"; url: string; name: string; size: number; checksum: string }
+  /** `durationMs` is 0 if the service does not say it, which it often does not. */
   | { kind: "voice"; url: string; durationMs: number; size: number }
   | { kind: "video"; url: string; thumb: string; caption: string; width: number; height: number; durationMs: number; size: number }
   | { kind: "gif"; url: string; thumb: string; width: number; height: number }

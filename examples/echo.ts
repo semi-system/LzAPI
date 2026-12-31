@@ -1,5 +1,6 @@
 /** Says back whatever is written to the account. `node examples/echo.ts`, and scan code.png with the Zalo app. */
 
+import { renameSync, writeFileSync } from "node:fs";
 import { readFile, writeFile } from "node:fs/promises";
 import { type SavedSession, Zalo } from "../src/index.ts";
 
@@ -20,8 +21,12 @@ async function signIn(): Promise<Zalo> {
 }
 
 const zalo = await signIn();
-const save = (session: SavedSession) => writeFile(FILE, JSON.stringify(session), { mode: 0o600 });
-await save(zalo.exportSession());
+/** Whole or not at all: whoever ends the program in between should not have to scan again. */
+const save = (session: SavedSession) => {
+  writeFileSync(`${FILE}.new`, JSON.stringify(session), { mode: 0o600 });
+  renameSync(`${FILE}.new`, FILE);
+};
+save(zalo.exportSession());
 zalo.on("session", save);
 
 zalo.on("message", async ({ outgoing, thread, content }) => {

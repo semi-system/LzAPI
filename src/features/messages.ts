@@ -199,13 +199,15 @@ export class Messages {
     const { thread, clientId } = message;
     const [toUser, toGroup, params] = this.#request(message);
     const isGroup = thread.type === "group";
+    // A file keeps the number that it was uploaded with.
+    const number = "clientId" in params ? params.clientId : clientId;
     const answer = await askIn(this.#core, thread, toUser, toGroup, {
       ...params,
-      clientId: "clientId" in params ? params.clientId : clientId,
+      clientId: number,
       ttl: message.lifetimeMs || (isGroup && (toGroup === "group.sendmsg" || toGroup === "group.quote") ? undefined : 0),
       ...(isGroup && VISIBLE.has(toGroup) && { visibility: 0 }),
     });
-    return { id: idOf(answer?.msgId) ?? "", clientId: String(clientId), thread };
+    return { id: idOf(answer?.msgId) ?? "", clientId: String(number), thread };
   }
 
   /** The endpoints for a person and for a group, and what goes there. */
