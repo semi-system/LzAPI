@@ -4,8 +4,15 @@ import { type QrLoginOptions, loginWithQr } from "./auth/qr.ts";
 import { refresh } from "./auth/signed.ts";
 import type { Core } from "./core.ts";
 import { ZaloError } from "./errors.ts";
+import { Boards } from "./features/boards.ts";
+import { Business, QuickMessages } from "./features/business.ts";
+import { Conversations } from "./features/conversations.ts";
+import { Friends } from "./features/friends.ts";
+import { Groups } from "./features/groups.ts";
 import { Media } from "./features/media.ts";
 import { Messages } from "./features/messages.ts";
+import { ProfileFeature } from "./features/profile.ts";
+import { Stickers } from "./features/stickers.ts";
 import type { Control, Deletion, GroupChange, Message, Reaction, Recall, Receipt, Typing } from "./model.ts";
 import { type Answer, Caller, type EndpointName, type FilePart, type Params } from "./net/caller.ts";
 import { HttpClient, type HttpOptions, LOOPBACK } from "./net/http.ts";
@@ -72,6 +79,16 @@ const SAVE_AFTER_MS = 1_000;
 export class Zalo extends EventEmitter<ZaloEvents> {
   readonly media: Media;
   readonly messages: Messages;
+  readonly friends: Friends;
+  readonly groups: Groups;
+  /** Polls, notes, reminders and pinned messages. */
+  readonly boards: Boards;
+  readonly conversations: Conversations;
+  /** The account itself. */
+  readonly profile: ProfileFeature;
+  readonly stickers: Stickers;
+  readonly quickMessages: QuickMessages;
+  readonly business: Business;
   readonly #core: Core;
   readonly #ears = new Set<(control: Control) => void>();
   #saving: NodeJS.Timeout | undefined;
@@ -108,6 +125,14 @@ export class Zalo extends EventEmitter<ZaloEvents> {
     };
     this.media = new Media(this.#core);
     this.messages = new Messages(this.#core, this.media);
+    this.friends = new Friends(this.#core);
+    this.groups = new Groups(this.#core);
+    this.boards = new Boards(this.#core);
+    this.conversations = new Conversations(this.#core);
+    this.profile = new ProfileFeature(this.#core);
+    this.stickers = new Stickers(this.#core);
+    this.quickMessages = new QuickMessages(this.#core);
+    this.business = new Business(this.#core);
   }
 
   static #prepare(options: ZaloOptions): { http: HttpClient; session: Session } {

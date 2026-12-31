@@ -10,7 +10,7 @@ export async function signedIn(context: TestContext) {
   const server = await FakeServer.start(context);
   await server.do("add_user", "7", "Tôi", [["8", "An"], ["10", "Bình"]]);
   await server.do("add_user", "8", "An", [["7", "Tôi"]]);
-  await server.do("add_group", "7", "90", "Nhóm", [["7", "Tôi"], ["8", "An"], ["10", "Bình"]]);
+  await server.do("add_group", "7", "90", "Nhóm", [["8", "An"], ["10", "Bình"]]);
   const zalo = await signIn(context, server, "7");
   await zalo.connect();
   return { server, zalo };
