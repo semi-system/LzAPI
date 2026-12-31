@@ -164,6 +164,11 @@ const all: Record<string, Entry[]> = {
   ],
 };
 
+/** Tried with the real service since they were read. */
+const TRIED: Record<string, string> = { "autoreply.list": "2026-12-31", "devices.linked": "2026-12-31", "transfer.conf": "2026-12-31", "transfer.list": "2026-12-31" };
+/** What it said to those that it refused. */
+const REFUSED: Record<string, string> = { "prodcatalog.catalog.list": "Refused on 2026-12-31 with 113, \"not allowed to use this\", for an account that is no business." };
+
 rmSync("contract/client", { recursive: true, force: true });
 let count = 0;
 for (const [service, entries] of Object.entries(all)) {
@@ -175,9 +180,9 @@ for (const [service, entries] of Object.entries(all)) {
     const { notes = [], ...flags } = more;
     const sample = {
       what,
-      seen: null,
+      seen: TRIED[name] ?? null,
       request: { method, service, path, params, ...flags },
-      notes: ["Read in the official client for computers on 2026-12-31. Not tried.", ...notes],
+      notes: [`Read in the official client for computers on 2026-12-31.${TRIED[name] || REFUSED[name] ? "" : " Not tried."}`, ...(REFUSED[name] ? [REFUSED[name]] : []), ...notes],
     };
     writeFileSync(`contract/client/${service}/${name}.json`, `${JSON.stringify(sample, null, 2)}\n`);
     count++;

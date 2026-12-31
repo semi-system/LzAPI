@@ -17,7 +17,7 @@ zalo.on("message", async (message) => {
 await zalo.connect();
 ```
 
-> **Nothing of this package has been tried with the real service yet.** It was written after [Semlz](https://github.com/semi-system/semlz), a client that works with it, and tested against the fake server of Semlz. Every endpoint says in its documentation whether Semlz has seen it working.
+> **Tried with the real service on 2026-12-31:** signing in with a QR code, reading, messages and files of every kind, boards, and settings. **Not tried yet:** calls, encrypted conversations, messages from the phone, signing in with a password, changes to friends and members, and most of `business`. The package was written after [Semlz](https://github.com/semi-system/semlz), a client that works with the service, and is tested against its fake server. Every endpoint says in its documentation whether Semlz has seen it working.
 >
 > Zalo does not support clients like this one. The protocol can change at any time, and **an account may be locked for using it**. Try it with an account that you can lose.
 
@@ -57,7 +57,7 @@ An instance of `Zalo` is one account. Several of them work side by side.
 | `zalo.calls` | Calls between two and in groups, with encoded sound and pictures |
 | `zalo.encrypted` | End-to-end encrypted conversations |
 | `zalo.history` | Older messages from the phone, and a backup that the phone restores |
-| `zalo.business` | Automatic answers, catalogues, products, bank cards. Read in the official client, and never tried |
+| `zalo.business` | Automatic answers, catalogues, products, bank cards. Read in the official client, and mostly not tried |
 | `zalo.call(name, params)` | Any of 315 endpoints, with types. The names are those of the files in [contract](contract/README.md) |
 
 ```ts

@@ -13,7 +13,8 @@
     }
   },
   "notes": [
-    "Read in the official client for computers on 2026-12-31. Not tried.",
+    "Read in the official client for computers on 2026-12-31.",
+    "Refused on 2026-12-31 with 113, \"not allowed to use this\", for an account that is no business.",
     "Pages count from 0. The answer has `items`, `has_more` and `version`."
   ]
 }

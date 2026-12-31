@@ -5155,9 +5155,9 @@ export interface Endpoints {
   /**
    * The devices on which the account is signed in. `GET /api/devices/linked`
    *
-   * Read in the official client for computers on 2026-12-31. Not tried.
+   * Read in the official client for computers on 2026-12-31.
    *
-   * @experimental Never seen working with the real service.
+   * Seen working on 2026-12-31.
    */
   "devices.linked": {
     params: {
@@ -5330,11 +5330,11 @@ export interface Endpoints {
   /**
    * The automatic answers of a business. `GET /api/autoreply/list`
    *
-   * Read in the official client for computers on 2026-12-31. Not tried.
+   * Read in the official client for computers on 2026-12-31.
    *
    * The answer has `item`, a list, and `version`.
    *
-   * @experimental Never seen working with the real service.
+   * Seen working on 2026-12-31.
    */
   "autoreply.list": {
     params: {
@@ -5404,7 +5404,9 @@ export interface Endpoints {
   /**
    * The catalogues of a business. `POST /api/prodcatalog/catalog/list`
    *
-   * Read in the official client for computers on 2026-12-31. Not tried.
+   * Read in the official client for computers on 2026-12-31.
+   *
+   * Refused on 2026-12-31 with 113, "not allowed to use this", for an account that is no business.
    *
    * Pages count from 0. The answer has `items`, `has_more` and `version`.
    *
@@ -6802,9 +6804,9 @@ export interface Endpoints {
   /**
    * The banks that are known. `GET /api/transfer/conf`
    *
-   * Read in the official client for computers on 2026-12-31. Not tried.
+   * Read in the official client for computers on 2026-12-31.
    *
-   * @experimental Never seen working with the real service.
+   * Seen working on 2026-12-31.
    */
   "transfer.conf": {
     params: Record<string, never>;
@@ -6849,11 +6851,11 @@ export interface Endpoints {
   /**
    * The bank accounts that we have saved. `GET /api/transfer/list`
    *
-   * Read in the official client for computers on 2026-12-31. Not tried.
+   * Read in the official client for computers on 2026-12-31.
    *
    * Pages count from 0.
    *
-   * @experimental Never seen working with the real service.
+   * Seen working on 2026-12-31.
    */
   "transfer.list": {
     params: {

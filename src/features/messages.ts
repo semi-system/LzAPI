@@ -370,14 +370,18 @@ export class Messages {
     return readEntries(data, this.#core.session.uid).flatMap((entry) => (entry.is === "message" ? [entry.message] : []));
   }
 
-  /** Up to where messages were received and seen. */
+  /** Up to where messages were received and seen, as far as the service says it. For groups it has never known anything, so there the list is empty. */
   async status(thread: Thread, messageIds: string[] = []): Promise<{ id: string; delivered: number; seen: number }[]> {
     check(thread);
     const name = thread.type === "group" ? "group.getStatusMsg" : "message.getStatusMsg";
     const param = JSON.stringify({ data: [{ ...(thread.type === "group" && { ids: messageIds }), tId: thread.id }] });
     const answer = unfold((await ask(this.#core, name, { param }))?.data);
     const infos = answer?.data?.statusInfos ?? [];
-    return infos.flatMap((info: Loose) => (info.ids ?? []).map((one: Loose) => ({ id: idOf(one.id) ?? "", delivered: numberOf(one.deliver) ?? 0, seen: numberOf(one.seen) ?? 0 })));
+    return infos.flatMap((info: Loose) => (info.ids ?? []).flatMap((one: Loose) => {
+      const id = idOf(one.id) ?? "";
+      // Stands for a message of which it knows nothing.
+      return id === "-1" ? [] : [{ id, delivered: Math.max(0, numberOf(one.deliver) ?? 0), seen: Math.max(0, numberOf(one.seen) ?? 0) }];
+    }));
   }
 
   /** Has the service translate a text into `vi`, `en`, `ko`, `zh-hans` or `zh-hant`. */
