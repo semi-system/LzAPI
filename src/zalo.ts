@@ -11,6 +11,7 @@ import { Conversations } from "./features/conversations.ts";
 import { Encrypted } from "./features/encrypted.ts";
 import { Friends } from "./features/friends.ts";
 import { Groups } from "./features/groups.ts";
+import { History } from "./features/history.ts";
 import { Media } from "./features/media.ts";
 import { Messages } from "./features/messages.ts";
 import { ProfileFeature } from "./features/profile.ts";
@@ -84,6 +85,8 @@ export class Zalo extends EventEmitter<ZaloEvents> {
   readonly media: Media;
   readonly messages: Messages;
   readonly encrypted: Encrypted;
+  /** Older messages from the phone, and a backup for it. */
+  readonly history: History;
   readonly friends: Friends;
   readonly groups: Groups;
   /** Polls, notes, reminders and pinned messages. */
@@ -135,6 +138,7 @@ export class Zalo extends EventEmitter<ZaloEvents> {
       isSealed: (thread) => this.encrypted.isWith(thread),
       send: (message) => (this.encrypted.isWith(message.thread) ? this.encrypted.send(message) : undefined),
     };
+    this.history = new History(this.#core);
     this.friends = new Friends(this.#core);
     this.groups = new Groups(this.#core);
     this.boards = new Boards(this.#core);

@@ -17,4 +17,5 @@ export type { Label } from "./features/conversations.ts";
 export type { FriendRequest, Person, Suggestion } from "./features/friends.ts";
 export type { Group, GroupSettings, Invitation, Member, Role } from "./features/groups.ts";
 export type { AccountSettings } from "./features/profile.ts";
+export type { BackupResult, HistoryOptions } from "./features/history.ts";
 export type { Gif, StickerPack } from "./features/stickers.ts";
