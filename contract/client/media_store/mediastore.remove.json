@@ -6,7 +6,7 @@
     "service": "media_store",
     "path": "/api/mediastore/remove",
     "params": {
-      "media_type": 1,
+      "media_type": "file",
       "media_id": "1000000000000000012",
       "group_id": "1000000000000000200"
     },

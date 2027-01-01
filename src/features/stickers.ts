@@ -1,6 +1,6 @@
 import { type Core, ask } from "../core.ts";
 import { inflate, isGzip } from "../crypto/frame.ts";
-import { malformed } from "../errors.ts";
+import { ZaloError, malformed } from "../errors.ts";
 import { type Loose, isTrue, listOf, numberOf, parseJson, textOf } from "../json.ts";
 import type { Sticker } from "../model.ts";
 import { STICKER_TYPE } from "../realtime/content.ts";
@@ -19,6 +19,12 @@ export interface Gif {
   thumb: string;
   width: number;
   height: number;
+}
+
+export interface GifTopic {
+  name: string;
+  icon: string;
+  keywords: string[];
 }
 
 /** Stickers and moving pictures that the service offers. */
@@ -63,6 +69,35 @@ export class Stickers {
   /** Those that fit one of {@link words}. */
   async forWord(keyword: string): Promise<Sticker[]> {
     return read((await ask(this.#core, "message.sticker.suggest.stickers", { keyword, gif: 0, guggy: 0 }))?.sugg_sticker, "sticker_id", "cate_id");
+  }
+
+  /** One sticker by its id. */
+  async get(id: number): Promise<Sticker | undefined> {
+    return read([await ask(this.#core, "message.sticker.sticker_detail", { sid: id })], "id", "cateId")[0];
+  }
+
+  /** Which packs the account has, on all of its devices, in this order. */
+  async setOwn(packs: number[]): Promise<void> {
+    const own = await ask(this.#core, "message.sticker.personalized.list");
+    const answer = await ask(this.#core, "message.sticker.personalized.update", { version: numberOf(own?.version) ?? 0, sticker_cates: packs });
+    const error = numberOf(answer?.error) ?? 0;
+    if (error !== 0) throw new ZaloError("rejected", "the service did not take the packs", { serverCode: error });
+  }
+
+  /** The packs of the account. */
+  async own(): Promise<number[]> {
+    const own = await ask(this.#core, "message.sticker.personalized.list");
+    return listOf(own?.sticker_cates).flatMap((entry) => numberOf(entry) ?? numberOf(entry?.cate_id) ?? []);
+  }
+
+  /** Words under which moving pictures are offered, for {@link searchGifs}. */
+  async gifTopics(): Promise<GifTopic[]> {
+    const data = await ask(this.#core, "message.giphy.cates", { offset: 0, limit: 50 });
+    return listOf(data?.data_list).flatMap((entry) => {
+      const name = textOf(entry?.name);
+      const keywords = listOf(entry?.keywords).flatMap((word) => textOf(word)?.trim() || []);
+      return name ? [{ name, icon: textOf(entry.icon) ?? "", keywords }] : [];
+    });
   }
 
   /** Moving pictures for these words, or the popular ones if there are none, after the first `from`. */

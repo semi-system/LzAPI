@@ -1,12 +1,12 @@
 {
   "what": "Pictures, files and links that were sent to a group",
-  "seen": null,
+  "seen": "2027-01-01",
   "request": {
     "method": "GET",
     "service": "media_store",
     "path": "/api/mediastore/list",
     "params": {
-      "media_type": 1,
+      "media_type": "file",
       "group_id": "1000000000000000200",
       "imei": "<text 69>",
       "limit": 50,
@@ -19,7 +19,37 @@
       "lastFetchId"
     ]
   },
+  "response": {
+    "items": [
+      {
+        "id": 1000000000070,
+        "type": "file",
+        "previewThumb": null,
+        "checksum": "<text 32>",
+        "tWidth": 0,
+        "tHeight": 0,
+        "fType": 1,
+        "fdata": "",
+        "src_url": "https://x.zdn.vn/x",
+        "thumb_url": "",
+        "created_time": 1700000000123,
+        "owner_id": "1000000000000000012",
+        "group_id": "1000000000000000200",
+        "owner_name": "<text 12>",
+        "global_msg_id": 1000000000071,
+        "client_msg_id": 1700000000123,
+        "file_size": 1024,
+        "file_name": "<text 9>"
+      }
+    ],
+    "isLimitPermission": false,
+    "last_id": 1000000000070,
+    "has_more": 0
+  },
   "notes": [
-    "Read in the official client for computers on 2026-12-31. Not tried."
+    "Read in the official client for computers on 2026-12-31.",
+    "`media_type` is `file`, `link` or `media`. Numbers and other words are refused with 114.",
+    "The next page wants the `last_id` of the answer. Links have a `title` and no `file_name`.",
+    "A picture that had just been sent was not in `media`; why is not known."
   ]
 }

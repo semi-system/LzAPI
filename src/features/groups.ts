@@ -163,6 +163,16 @@ export class Groups {
     return failed(await ask(this.#core, "group.invite.v2", { grid: group, members: userIds, memberTypes: userIds.map(() => -1) }));
   }
 
+  /** Takes one person into several groups. Returns what the service answers. Not tried. */
+  addToAll(userId: string, groups: string[]): Promise<unknown> {
+    return ask(this.#core, "group.invite.multi", { grids: groups, member: userId, memberType: -1 });
+  }
+
+  /** Removes one person from several groups. Returns what the service answers. Not tried. */
+  removeFromAll(userId: string, groups: string[]): Promise<unknown> {
+    return ask(this.#core, "group.kickout.multi", { grids: groups, member: userId });
+  }
+
   /** Returns those who could not be removed. */
   async remove(group: string, userIds: string[]): Promise<string[]> {
     return failed(await ask(this.#core, "group.kickout", { grid: group, members: userIds }));
@@ -224,6 +234,12 @@ export class Groups {
   /** Ends the group for everyone. */
   async dissolve(group: string): Promise<void> {
     await ask(this.#core, "group.disperse", { grid: group });
+  }
+
+  /** `why` tells in words of the service what stands against it. */
+  async canBecomeCommunity(group: string): Promise<{ can: boolean; why: string }> {
+    const data = await ask(this.#core, "group.quota.community", { grId: group });
+    return { can: isTrue(data?.canUpgr), why: textOf(data?.error_message_localize) ?? "" };
   }
 
   /** Makes a community out of a group, for good. */

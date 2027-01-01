@@ -179,6 +179,8 @@ test("the functions send what the contract says", async (context) => {
       () => messages.typing(thread),
       () => messages.status(thread, ["1000000000000000070"]),
       () => messages.translate(thread, "a", "vi"),
+      () => messages.forwardToAll(message, [thread]),
+      () => messages.markReactionsSeen(thread, [message.id]),
       () => boards.pin({ ...message, thread }),
       () => boards.unpin(thread, "5"),
       () => boards.reminders(thread),
@@ -199,6 +201,7 @@ test("the functions send what the contract says", async (context) => {
     () => messages.latest(),
     () => friends.list(), () => friends.profile("1000000000000000012"), () => friends.largeAvatar("1"), () => friends.findByPhone("0900000001"),
     () => friends.findByPhones(["0900000001"]), () => friends.findByUsername("abc"), () => friends.received(), () => friends.sent(), () => friends.request("1", "a"),
+    () => zalo.media.sharedIn(all.id, "file", { from: "1" }), () => zalo.media.removeShared(all.id, { id: "1", kind: "file" }), () => friends.markRequestsRead(["1"]),
     () => friends.takeBack("1"), () => friends.accept("1"), () => friends.reject("1"), () => friends.remove("1"), () => friends.block("1"), () => friends.unblock("1"),
     () => friends.blocked(), () => friends.blockOfficial("1"), () => friends.blockOfficial("1", false), () => friends.hideFeed("1"), () => friends.rename("1", "a"),
     () => friends.rename("1", ""), () => friends.status("1"), () => friends.groupsWith("1"), () => friends.code("1000000000000000012"),
@@ -206,7 +209,7 @@ test("the functions send what the contract says", async (context) => {
     () => groups.members({ ...({ memberIds: ["1"], deputyIds: [], ownerId: "" } as any) }), () => groups.create("a", ["1"]), () => groups.add(all.id, ["1"]),
     () => groups.remove(all.id, ["1"]), () => groups.block(all.id, ["1"]), () => groups.unblock(all.id, ["1"]), () => groups.blocked(all.id), () => groups.rename(all.id, "a"),
     () => groups.setAvatar(all.id, jpeg), () => groups.promote(all.id, ["1"]), () => groups.demote(all.id, ["1"]), () => groups.handOver(all.id, "1"), () => groups.leave(all.id),
-    () => groups.dissolve(all.id), () => groups.upgradeToCommunity(all.id), () => groups.link(all.id), () => groups.openLink(all.id), () => groups.closeLink(all.id),
+    () => groups.dissolve(all.id), () => groups.upgradeToCommunity(all.id), () => groups.link(all.id), () => groups.openLink(all.id), () => groups.canBecomeCommunity(all.id), () => groups.addToAll("1", [all.id]), () => groups.removeFromAll("1", [all.id]), () => groups.closeLink(all.id),
     () => groups.lookAtLink("https://zalo.me/g/abc"), () => groups.join("https://zalo.me/g/abc"), () => groups.waiting(all.id), () => groups.review(all.id, ["1"], true),
     () => groups.invitations(), () => groups.acceptInvitation(all.id), () => groups.declineInvitation(all.id), () => groups.list(["1000000000000000197"]),
     () => groups.change("1000000000000000197", { joinApproval: true }),
@@ -219,7 +222,7 @@ test("the functions send what the contract says", async (context) => {
     () => profile.reuseAvatar("1"), () => profile.deleteAvatar("10000000068"), () => profile.settings(), () => profile.setSetting("display_seen_status", 1), () => profile.tellOnline(),
     () => profile.tellAway(), () => profile.lastOnline("1"), () => profile.personBehind("a"), () => profile.globalIds(["1"]), () => profile.devices(), () => profile.isVerified(),
     () => profile.hasTwoBoxes(), () => profile.logOut(),
-    () => stickers.ofPack(1), () => stickers.search("a"), () => stickers.words(), () => stickers.forWord("a"), () => stickers.searchGifs("a"), () => stickers.searchGifs(),
+    () => stickers.ofPack(1), () => stickers.get(1), () => stickers.setOwn([1]), () => stickers.gifTopics(), () => stickers.search("a"), () => stickers.words(), () => stickers.forWord("a"), () => stickers.searchGifs("a"), () => stickers.searchGifs(),
     () => quickMessages.list(), () => quickMessages.create("a", "b"), () => quickMessages.change(1, "a", "b"), () => quickMessages.remove(1),
     () => business.autoReplies(), () => business.createAutoReply(reply), () => business.changeAutoReply({ ...reply, id: 1 }), () => business.removeAutoReply(1),
     () => business.useCatalogs(true), () => business.catalogs(), () => business.createCatalog("a"), () => business.changeCatalog("1", "a"), () => business.removeCatalog("1"),
@@ -280,4 +283,22 @@ test("nothing that strangers send makes it fail", () => {
   for (const data of odd) for (const read of [readEntries, readReactions, readTyping]) read({ msgs: data, reacts: [data], actions: [data], controls: [data] } as Loose, "7");
   for (const data of odd) readReceipts(502, 0, { delivereds: [data], seens: [data], groupSeens: [data], clearUnreads: [data] }, "7");
   for (const data of odd) readControls({ controls: [data, { content: data }] });
+});
+
+test("what was sent to a group comes in pages, and one that cannot be passed on does not keep the others", async (context) => {
+  const entry = { id: 5, type: "file", src_url: "https://x.zdn.vn/x", thumb_url: "", file_name: "a.txt", file_size: 3, checksum: "c", owner_id: "8", owner_name: "An", global_msg_id: 1000000000482, client_msg_id: 1700000000481, created_time: 1700000000000 };
+  const { zalo } = await account(context, {
+    "mediastore.list": (params: Loose) => (params.last_id ? { items: [{ id: 6, type: "file" }], last_id: 5, has_more: 1 } : { items: [entry], last_id: 5, has_more: 1 }),
+    "message.mforward": (params: Loose) => ({ fail: [], success: params.toIds.slice(1).map(({ clientId }: Loose) => ({ clientId, msgId: 1000000000483 })) }),
+  });
+  const first = await zalo.media.sharedIn("200", "file");
+  assert.equal(first.next, "5");
+  const [item] = first.items;
+  assert.deepEqual([item?.name, item?.size, item?.messageId, item?.clientId, item?.senderId, item?.kind], ["a.txt", 3, "1000000000482", "1700000000481", "8", "file"]);
+  // An entry without an address is left out, and a page that leads to itself is the last one.
+  assert.deepEqual(await zalo.media.sharedIn("200", "file", { from: "5" }), { items: [] });
+  const message = { id: "1", clientId: "1", thread: user("8"), senderId: "8", content: { kind: "text", text: "a", styles: [] } } as unknown as Message;
+  const results = await zalo.messages.forwardToAll(message, [user("8"), user("9")]);
+  assert.deepEqual(results.map(({ thread, sent, error }) => [thread.id, sent?.id, (error as ZaloError | undefined)?.code]), [["8", undefined, "rejected"], ["9", "1000000000483", undefined]]);
+  await assert.rejects(zalo.media.renewPicture(message), (error: ZaloError) => error.code === "invalid");
 });

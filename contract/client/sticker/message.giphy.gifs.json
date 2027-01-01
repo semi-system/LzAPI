@@ -1,6 +1,6 @@
 {
   "what": "Moving pictures of a kind",
-  "seen": null,
+  "seen": "2027-01-01",
   "request": {
     "method": "GET",
     "service": "sticker",
@@ -12,6 +12,7 @@
     }
   },
   "notes": [
-    "Read in the official client for computers on 2026-12-31. Not tried."
+    "Read in the official client for computers on 2026-12-31.",
+    "Only answers for kinds with `type` 2, and with 212 for the others. Entries are those of `message.giphy.search`."
   ]
 }

@@ -8,6 +8,7 @@
     "params": null
   },
   "notes": [
-    "Read in the official client for computers on 2026-12-31. Not tried."
+    "Read in the official client for computers on 2026-12-31.",
+    "HTTP status 404 on 2027-01-01."
   ]
 }

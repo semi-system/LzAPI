@@ -15,7 +15,8 @@
     }
   },
   "notes": [
-    "Read in the official client for computers on 2026-12-31. Not tried.",
+    "Read in the official client for computers on 2026-12-31.",
+    "Refused on 2027-01-01 with 604 for a group of three.",
     "`cm.getrecentv2` was refused with 604 for the groups that were tried."
   ]
 }

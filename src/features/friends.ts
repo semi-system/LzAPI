@@ -217,6 +217,11 @@ export class Friends {
     await ask(this.#core, "friend.recommendsv2.remove", { uid: suggestion.person.id, src: suggestion.source, type: suggestion.kind });
   }
 
+  /** Takes the mark off requests that we have received. Nobody else is told. Not tried. */
+  async markRequestsRead(ids: string[]): Promise<void> {
+    if (ids.length > 0) await ask(this.#core, "friend.recommendsv2.read-requests", { uids_seen: ids });
+  }
+
   async remove(id: string): Promise<void> {
     await ask(this.#core, "friend.remove", { fid: id });
   }

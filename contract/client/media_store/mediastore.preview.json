@@ -1,6 +1,6 @@
 {
   "what": "The latest pictures of a group",
-  "seen": null,
+  "seen": "2027-01-01",
   "request": {
     "method": "POST",
     "service": "media_store",
@@ -13,6 +13,7 @@
     "inQuery": true
   },
   "notes": [
-    "Read in the official client for computers on 2026-12-31. Not tried."
+    "Read in the official client for computers on 2026-12-31.",
+    "Despite the name, files and links come as well. The answer is a list with the entries of `mediastore.list`."
   ]
 }

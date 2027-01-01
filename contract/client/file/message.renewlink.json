@@ -1,6 +1,6 @@
 {
   "what": "Asks for a new address of a file whose old one has run out",
-  "seen": null,
+  "seen": "2027-01-01",
   "request": {
     "method": "POST",
     "service": "file",
@@ -14,8 +14,13 @@
       "isGroup": 0
     }
   },
+  "response": {
+    "async": true
+  },
   "notes": [
-    "Read in the official client for computers on 2026-12-31. Not tried.",
-    "`msgInfo` is JSON as text with the old addresses, `isE2EE` and `isOriginal`."
+    "Read in the official client for computers on 2026-12-31.",
+    "`msgInfo` is JSON as text with the old addresses (`hdUrl`, `thumbUrl`, `oriUrl`, `normalUrl`), `isE2EE` and `isOriginal`.",
+    "The new addresses come over the socket: `act_type` `photo`, `act` `renew_link`, and `data` with a list of `{hd, normal, img, thumb, org, destId, destType, expiredTime, errorCode}`.",
+    "`msgType` 2 is a picture. Files (7) were refused with 204, and everything else with 114."
   ]
 }

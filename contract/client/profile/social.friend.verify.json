@@ -1,6 +1,6 @@
 {
   "what": "Which people have changed",
-  "seen": null,
+  "seen": "2027-01-01",
   "request": {
     "method": "POST",
     "service": "profile",
@@ -16,6 +16,6 @@
     }
   },
   "notes": [
-    "Read in the official client for computers on 2026-12-31. Not tried."
+    "Read in the official client for computers on 2026-12-31."
   ]
 }
