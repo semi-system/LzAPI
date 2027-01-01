@@ -46,14 +46,14 @@ An instance of `Zalo` is one account. Several of them work side by side.
 
 | | |
 |---|---|
-| `zalo.messages` | Text with styles and mentions, answers, pictures, albums, files, recordings, films, stickers, GIFs, links, contact cards; forwarding, taking back, deleting, reactions, seen, typing, translation |
-| `zalo.media` | Uploading and downloading; what was said in a recording |
+| `zalo.messages` | Text with styles and mentions, answers, pictures, albums, files, recordings, films, stickers, GIFs, links, contact cards; forwarding to one or many, taking back, deleting, reactions, seen, typing, translation |
+| `zalo.media` | Uploading and downloading; what was said in a recording; files and links that were sent to a group; new addresses for pictures |
 | `zalo.friends` | Friends, finding people, requests, blocking, own names for friends |
 | `zalo.groups` | Members, roles, settings, links, invitations, those who want in |
 | `zalo.boards` | Polls, notes, reminders, pinned messages |
 | `zalo.conversations` | Pins, silence, labels, marks, hidden ones, messages that go away by themselves |
 | `zalo.profile` | The own profile and settings, pictures, being online, devices |
-| `zalo.stickers`, `zalo.quickMessages` | Packs, search, GIFs; prepared texts |
+| `zalo.stickers`, `zalo.quickMessages` | Packs, which ones the account has, search, GIFs and topics for them; prepared texts |
 | `zalo.calls` | Calls between two and in groups, with encoded sound and pictures |
 | `zalo.encrypted` | End-to-end encrypted conversations |
 | `zalo.history` | Older messages from the phone, and a backup that the phone restores |
