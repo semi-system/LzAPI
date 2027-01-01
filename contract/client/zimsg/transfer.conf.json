@@ -1,6 +1,6 @@
 {
   "what": "The banks that are known",
-  "seen": null,
+  "seen": "2026-12-31",
   "request": {
     "method": "GET",
     "service": "zimsg",
@@ -8,6 +8,6 @@
     "params": null
   },
   "notes": [
-    "Read in the official client for computers on 2026-12-31. Not tried."
+    "Read in the official client for computers on 2026-12-31."
   ]
 }

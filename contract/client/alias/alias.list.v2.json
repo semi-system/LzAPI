@@ -1,6 +1,6 @@
 {
   "what": "The names that we gave to friends, in pages",
-  "seen": null,
+  "seen": "2027-01-01",
   "request": {
     "method": "GET",
     "service": "alias",
@@ -16,6 +16,6 @@
     ]
   },
   "notes": [
-    "Read in the official client for computers on 2026-12-31. Not tried."
+    "Read in the official client for computers on 2026-12-31."
   ]
 }

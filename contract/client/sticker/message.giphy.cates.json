@@ -1,6 +1,6 @@
 {
   "what": "Kinds of moving pictures",
-  "seen": null,
+  "seen": "2027-01-01",
   "request": {
     "method": "GET",
     "service": "sticker",
@@ -10,7 +10,23 @@
       "limit": 10
     }
   },
+  "response": {
+    "data_list": [
+      {
+        "id": 1,
+        "name": "<text 12>",
+        "enName": "<text 12>",
+        "icon": "https://x.zdn.vn/x.png",
+        "type": 1,
+        "keywords": [
+          "<text 5>"
+        ]
+      }
+    ],
+    "has_more": 0
+  },
   "notes": [
-    "Read in the official client for computers on 2026-12-31. Not tried."
+    "Read in the official client for computers on 2026-12-31.",
+    "`keywords` are for `message.giphy.search`, and come with many blanks around them."
   ]
 }

@@ -7,7 +7,7 @@ Every HTTP request and every kind of WebSocket frame has a sample here: what is 
 | `http/<service>/<name>.json` | Taken over from [Semlz](https://github.com/semi-system/semlz) by `scripts/sync-contract.ts`. Do not change them here |
 | `socket/<cmd>-<sub>.json` | The same for frames: `sent` is the frame we send, `received` the one we get |
 | `pages/` | Pages that the service draws for some messages, shortened |
-| `client/<service>/<name>.json` | Endpoints that Semlz does not know, as they were read in the official client for computers. **None of them was tried.** Written by `scripts/make-client-contract.ts` |
+| `client/<service>/<name>.json` | Endpoints that Semlz does not know, as they were read in the official client for computers. Only those with a date in `seen` were tried. Written by `scripts/make-client-contract.ts` |
 | `overrides.json` | What a sample cannot tell: which parameters may be left out, what they usually are, and which numbers are ids |
 
 ## Reading a sample

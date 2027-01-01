@@ -1,17 +1,19 @@
 import { createHash } from "node:crypto";
 import { type FileHandle, open } from "node:fs/promises";
 import { basename } from "node:path";
-import { type Core, ask, askIn, hearing } from "../core.ts";
+import { type Core, ask, askIn, check, hearing } from "../core.ts";
 import { openFile, sealFile, takeApart } from "../crypto/attached.ts";
 import { ZaloError, invalid, malformed } from "../errors.ts";
-import { type Loose, firstText, idOf, textOf } from "../json.ts";
-import type { Control, Thread } from "../model.ts";
+import { type Loose, firstText, idOf, isTrue, listOf, numberOf, textOf } from "../json.ts";
+import type { Control, Message, Thread } from "../model.ts";
 
 const PIECE = 2 << 20;
 /** What the service takes at most. */
 export const LARGEST_FILE = 2 ** 30;
 const TRIES = 3;
 const READY_MS = 30_000;
+/** The number of a picture when a new address is asked for. */
+const PICTURE = 2;
 
 /** The path of a file, or its bytes with a name. */
 export type FileInput = string | { name: string; bytes: Uint8Array };
@@ -35,6 +37,29 @@ export interface Upload {
 export interface UploadOptions {
   /** Hears how many bytes have arrived. */
   onProgress?(sent: number, size: number): void;
+}
+
+/** `media` are pictures and films. */
+export type SharedKind = "media" | "file" | "link";
+
+/** Something that was sent to a group, as the service keeps it. */
+export interface Shared {
+  id: string;
+  kind: SharedKind;
+  url: string;
+  thumb: string;
+  /** The name of a file, or the title of a page. */
+  name: string;
+  size: number;
+  /** MD5, or empty. */
+  checksum: string;
+  width: number;
+  height: number;
+  senderId: string;
+  senderName: string;
+  messageId: string;
+  clientId: string;
+  timestamp: number;
 }
 
 /** Sealed for an encrypted conversation. */
@@ -143,6 +168,47 @@ export class Media {
       }
     }
   }
+
+  /**
+   * What was sent to a group, the latest first, also before this device was signed in. `next` leads to what is older, and
+   * is missing at the end. The service does not always know every picture.
+   */
+  async sharedIn(groupId: string, kind: SharedKind, options: { from?: string; limit?: number } = {}): Promise<{ items: Shared[]; next?: string }> {
+    check({ type: "group", id: groupId });
+    const data = await ask(this.#core, "mediastore.list", { media_type: kind, group_id: groupId, limit: options.limit ?? 50, ...(options.from && { last_id: options.from }) });
+    const items = listOf(data?.items).flatMap((entry) => readShared(entry, kind) ?? []);
+    const next = idOf(data?.last_id);
+    return { items, ...(isTrue(data?.has_more) && next && next !== options.from && { next }) };
+  }
+
+  /** Takes something out of that list. The message stays. Not tried. */
+  async removeShared(groupId: string, item: Pick<Shared, "id" | "kind">): Promise<void> {
+    check({ type: "group", id: groupId });
+    await ask(this.#core, "mediastore.remove", { media_type: item.kind, media_id: item.id, group_id: groupId });
+  }
+
+  /** New addresses for a picture whose old ones have run out. The service does this for pictures only. Needs the connection. */
+  async renewPicture(message: Pick<Message, "thread" | "content">): Promise<{ url: string; thumb: string; expiresAt: number }> {
+    const { thread, content } = message;
+    check(thread);
+    if (content.kind !== "photo" || takeApart(content.url)) throw invalid("only pictures that are not sealed get a new address");
+    const old = content.url;
+    const info = { hdUrl: old, thumbUrl: content.thumb || old, oriUrl: old, normalUrl: old, isE2EE: 0, isOriginal: 0 };
+    const find = ({ type, act, data }: Control) => (type === "photo" && act === "renew_link" ? listOf(data).find((one) => idOf(one?.destId) === thread.id) : undefined);
+    // The news do not say which picture they are about, so there is one question at a time.
+    const answer = this.#renewing.then(() =>
+      hearing(this.#core, find, READY_MS, async () => {
+        await ask(this.#core, "message.renewlink", { toId: thread.id, msgType: PICTURE, msgInfo: JSON.stringify(info), isGroup: thread.type === "group" ? 1 : 0 });
+      }),
+    );
+    this.#renewing = answer.catch(() => {});
+    const found = await answer;
+    const url = firstText(found, "hd", "normal", "img");
+    if ((numberOf(found.errorCode) ?? 0) !== 0 || !url) throw new ZaloError("rejected", "the service no longer has this picture", { serverCode: numberOf(found.errorCode) ?? 0 });
+    return { url, thumb: textOf(found.thumb) ?? url, expiresAt: numberOf(found.expiredTime) ?? 0 };
+  }
+
+  #renewing: Promise<unknown> = Promise.resolve();
 
   /** Fetches the picture, file, recording or film of a message, and opens it if it is sealed. */
   async download(address: string, options: { largest?: number; signal?: AbortSignal } = {}): Promise<Buffer> {
@@ -283,4 +349,16 @@ function isTurned(exif: Buffer): boolean {
     if (two(at) === 0x0112) return two(at + 8) >= 5;
   }
   return false;
+}
+
+function readShared(entry: Loose, kind: SharedKind): Shared | undefined {
+  const id = idOf(entry?.id);
+  const url = textOf(entry?.src_url);
+  if (!id || !url) return undefined;
+  return {
+    id, kind, url, thumb: textOf(entry.thumb_url) ?? "", name: firstText(entry, "file_name", "title") ?? "", size: numberOf(entry.file_size) ?? 0,
+    checksum: textOf(entry.checksum) ?? "", width: numberOf(entry.tWidth) ?? 0, height: numberOf(entry.tHeight) ?? 0,
+    senderId: idOf(entry.owner_id) ?? "", senderName: textOf(entry.owner_name) ?? "", messageId: idOf(entry.global_msg_id) ?? "",
+    clientId: idOf(entry.client_msg_id) ?? "", timestamp: numberOf(entry.created_time) ?? 0,
+  };
 }

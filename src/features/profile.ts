@@ -116,7 +116,7 @@ export class ProfileFeature {
     return globalIds(this.#core, ids);
   }
 
-  /** The devices on which the account is signed in. Read in the official client, and not tried. */
+  /** The devices on which the account is signed in, as the service sends them. */
   async devices(): Promise<unknown> {
     return ask(this.#core, "devices.linked");
   }

@@ -1,6 +1,6 @@
 {
   "what": "The devices on which the account is signed in",
-  "seen": null,
+  "seen": "2026-12-31",
   "request": {
     "method": "GET",
     "service": "aext",
@@ -10,6 +10,6 @@
     }
   },
   "notes": [
-    "Read in the official client for computers on 2026-12-31. Not tried."
+    "Read in the official client for computers on 2026-12-31."
   ]
 }

@@ -1,6 +1,6 @@
 {
   "what": "Tells that we have seen reactions in a group",
-  "seen": null,
+  "seen": "2027-01-01",
   "request": {
     "method": "POST",
     "service": "reaction",
@@ -18,6 +18,6 @@
     }
   },
   "notes": [
-    "Read in the official client for computers on 2026-12-31. Not tried."
+    "Read in the official client for computers on 2026-12-31."
   ]
 }

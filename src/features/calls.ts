@@ -385,9 +385,14 @@ export class Call extends EventEmitter<CallEvents> {
     this.#about.isVideo = true;
   }
 
-  /** Tells the other side that what they see now is a screen, or no longer. */
+  /** Tells the others that what they see now is a screen, or no longer. In groups this was not tried. */
   async tellOfScreen(isScreen: boolean): Promise<void> {
-    this.#onlyTwo();
+    const { room, meeting } = this.#about;
+    if (room) {
+      const devices = { audiostate: this.#isMicrophoneOn ? 0 : 1, videostate: this.#isCameraOn ? 1 : 0 };
+      await this.#say("voicecall.group.sharescreen", { userId: meeting.us, hostCall: room.host, status: isScreen ? 1 : 0, ...devices, data: "" });
+      return;
+    }
     await this.#say("voicecall.requestsharescreen", { uidTo: this.userId, status: isScreen ? 1 : 0 });
   }
 

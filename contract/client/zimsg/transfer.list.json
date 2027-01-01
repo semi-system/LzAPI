@@ -1,6 +1,6 @@
 {
   "what": "The bank accounts that we have saved",
-  "seen": null,
+  "seen": "2026-12-31",
   "request": {
     "method": "GET",
     "service": "zimsg",
@@ -11,7 +11,7 @@
     }
   },
   "notes": [
-    "Read in the official client for computers on 2026-12-31. Not tried.",
+    "Read in the official client for computers on 2026-12-31.",
     "Pages count from 0."
   ]
 }

@@ -1,6 +1,6 @@
 /**
  * Endpoints that the contract of Semlz lacks, as they were read in the official client for computers on 2026-12-31.
- * None of them was tried. Writes `contract/client/<service>/<name>.json` in the form of the other samples.
+ * Those that were tried since then are in `TRIED`. Writes `contract/client/<service>/<name>.json` in the form of the other samples.
  */
 
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
@@ -16,6 +16,8 @@ const S = 1700000123;
 interface More {
   optional?: string[];
   notes?: string[];
+  /** What came back when it was tried. */
+  answer?: unknown;
   /** A POST whose parameters are in the address. */
   inQuery?: true;
   irreversible?: true;
@@ -27,6 +29,8 @@ const conver = "What `conver` looks like was not seen; other clients name the la
 const product = { product_name: TEXT, price: "1000", description: TEXT, product_photos: ["https://x.zdn.vn/x.jpg"], catalog_id: ID, currency_unit: "₫" };
 const autoReply = { cliLang: "vi", enable: true, content: TEXT, startTime: MS, endTime: MS, recurrence: ["RRULE:FREQ=DAILY;"], scope: 0, uids: [ID] };
 const recurrence = "`recurrence` is a list of rules. What the official client writes as its default was not seen, only that there is one.";
+
+const sharedList = { items: [{ id: 1000000000070, type: "file", previewThumb: null, checksum: "<text 32>", tWidth: 0, tHeight: 0, fType: 1, fdata: "", src_url: "https://x.zdn.vn/x", thumb_url: "", created_time: MS, owner_id: ID, group_id: GROUP, owner_name: TEXT, global_msg_id: 1000000000071, client_msg_id: MS, file_size: 1024, file_name: "<text 9>" }], isLimitPermission: false, last_id: 1000000000070, has_more: 0 };
 
 const all: Record<string, Entry[]> = {
   alias: [["GET", "/api/alias/list/v2", "The names that we gave to friends, in pages", { page: 1, count: 20, src: -1, imei: IMEI }, { optional: ["src"] }]],
@@ -104,7 +108,7 @@ const all: Record<string, Entry[]> = {
     ["GET", "/api/message/get_crossdb", "Asks for a database from another computer", { pc_name: "PC", sync_session: TEXT }],
     ["POST", "/api/message/photo_url", "Sends a picture that is at an address", { clientId: String(MS), title: "", oriUrl: "https://x.zdn.vn/x.jpg", thumbUrl: "https://x.zdn.vn/x.jpg", hdUrl: "https://x.zdn.vn/x.jpg", width: 900, height: 600, properties: "{}", toId: ID }],
     ["POST", "/api/group/photo_url", "Sends a picture that is at an address to a group", { clientId: String(MS), title: "", oriUrl: "https://x.zdn.vn/x.jpg", thumbUrl: "https://x.zdn.vn/x.jpg", hdUrl: "https://x.zdn.vn/x.jpg", width: 900, height: 600, properties: "{}", visibility: 0, grid: GROUP }],
-    ["POST", "/api/message/renewlink", "Asks for a new address of a file whose old one has run out", { toId: ID, msgType: 2, msgInfo: "{}", clientId: String(MS), imei: IMEI, isGroup: 0 }, { notes: ["`msgInfo` is JSON as text with the old addresses, `isE2EE` and `isOriginal`."] }],
+    ["POST", "/api/message/renewlink", "Asks for a new address of a file whose old one has run out", { toId: ID, msgType: 2, msgInfo: "{}", clientId: String(MS), imei: IMEI, isGroup: 0 }, { answer: { async: true }, notes: ["`msgInfo` is JSON as text with the old addresses (`hdUrl`, `thumbUrl`, `oriUrl`, `normalUrl`), `isE2EE` and `isOriginal`.", "The new addresses come over the socket: `act_type` `photo`, `act` `renew_link`, and `data` with a list of `{hd, normal, img, thumb, org, destId, destType, expiredTime, errorCode}`.", "`msgType` 2 is a picture. Files (7) were refused with 204, and everything else with 114."] }],
     ["POST", "/api/product/upload/photo", "Uploads the photo of a product", { totalChunk: 1, fileName: "<text 9>", clientId: MS, totalSize: 1024, imei: IMEI, chunkId: 1, toid: ID }, { notes: ["Only the address and `chunkContent` were seen; the fields are those of other uploads."] }],
   ],
   group_cloud_message: [
@@ -123,9 +127,9 @@ const all: Record<string, Entry[]> = {
     ["POST", "/api/e2ee/pc/message/deleteconver", "Deletes a whole encrypted conversation, for us", { toid: ID, cliMsgId: MS, ...conversationToDelete, onlyMe: 1, imei: IMEI, destType: 3 }, { irreversible: true, notes: [conver] }],
   ],
   media_store: [
-    ["GET", "/api/mediastore/list", "Pictures, files and links that were sent to a group", { media_type: 1, group_id: GROUP, imei: IMEI, limit: 50, last_id: ID, lastFetchId: 1 }, { optional: ["limit", "last_id", "lastFetchId"] }],
-    ["POST", "/api/mediastore/preview", "The latest pictures of a group", { limit: 50, group_id: GROUP, imei: IMEI }, { inQuery: true }],
-    ["POST", "/api/mediastore/remove", "Removes something from there", { media_type: 1, media_id: ID, group_id: GROUP }, { inQuery: true, irreversible: true }],
+    ["GET", "/api/mediastore/list", "Pictures, files and links that were sent to a group", { media_type: "file", group_id: GROUP, imei: IMEI, limit: 50, last_id: ID, lastFetchId: 1 }, { optional: ["limit", "last_id", "lastFetchId"], answer: sharedList, notes: ["`media_type` is `file`, `link` or `media`. Numbers and other words are refused with 114.", "The next page wants the `last_id` of the answer. Links have a `title` and no `file_name`.", "A picture that had just been sent was not in `media`; why is not known."] }],
+    ["POST", "/api/mediastore/preview", "The latest pictures of a group", { limit: 50, group_id: GROUP, imei: IMEI }, { inQuery: true, notes: ["Despite the name, files and links come as well. The answer is a list with the entries of `mediastore.list`."] }],
+    ["POST", "/api/mediastore/remove", "Removes something from there", { media_type: "file", media_id: ID, group_id: GROUP }, { inQuery: true, irreversible: true }],
   ],
   media_store_send2me: [
     ["GET", "/api/media/oneone/list", "Pictures, files and links among one's own notes", { media_type: 1, limit: 50, last_id: ID }, { optional: ["limit", "last_id"] }],
@@ -144,13 +148,13 @@ const all: Record<string, Entry[]> = {
     ["POST", "/api/recentsearch/update", "Changes what was searched for lately", { list_recent: [ID], version: 1, list_keyword: ["<text 5>"], imei: IMEI }],
   ],
   sticker: [
-    ["GET", "/api/message/sticker/sticker_detail", "Stickers by their ids", { sid: [10469] }, { notes: ["The type of `sid` was not seen."] }],
+    ["GET", "/api/message/sticker/sticker_detail", "Stickers by their ids", { sid: 10469 }, { answer: { id: 10469, cateId: 10446, type: 7, text: TEXT, uri: "<text 5>", totalFrames: 1, duration: 100, stickerUrl: "https://x.zdn.vn/x" }, notes: ["One at a time: a list is refused with 114. Empty for an id that is unknown."] }],
     ["GET", "/api/message/sticker/recommended", "Stickers that the service suggests", null],
     ["GET", "/api/message/sticker/suggestion", "Stickers to greet with", { imei: IMEI }],
     ["GET", "/api/message/sticker/personalized/update", "Changes which packs the account has", { version: MS, sticker_cates: [10446], imei: IMEI }],
     ["GET", "/api/message/sticker/tenor/mapping", "Which stickers belong to which moving pictures", { imei: IMEI }],
-    ["GET", "/api/message/giphy/cates", "Kinds of moving pictures", { offset: 0, limit: 10 }],
-    ["GET", "/api/message/giphy/gifs", "Moving pictures of a kind", { cate_id: 1, offset: 0, limit: 10 }],
+    ["GET", "/api/message/giphy/cates", "Kinds of moving pictures", { offset: 0, limit: 10 }, { answer: { data_list: [{ id: 1, name: TEXT, enName: TEXT, icon: "https://x.zdn.vn/x.png", type: 1, keywords: ["<text 5>"] }], has_more: 0 }, notes: ["`keywords` are for `message.giphy.search`, and come with many blanks around them."] }],
+    ["GET", "/api/message/giphy/gifs", "Moving pictures of a kind", { cate_id: 1, offset: 0, limit: 10 }, { notes: ["Only answers for kinds with `type` 2, and with 212 for the others. Entries are those of `message.giphy.search`."] }],
     ["GET", "/api/message/giphy/gifsbydict", "Moving pictures of a word of the list", { dic_id: 1, offset: 0, limit: 10 }],
     ["GET", "/api/message/effects", "Effects by their ids", { effect_ids: [1] }],
   ],
@@ -164,6 +168,27 @@ const all: Record<string, Entry[]> = {
   ],
 };
 
+/** Tried with the real service since they were read. */
+const TRIED: Record<string, string> = {
+  ...Object.fromEntries(["autoreply.list", "devices.linked", "transfer.conf", "transfer.list"].map((name) => [name, "2026-12-31"])),
+  ...Object.fromEntries(
+    [
+      "alias.list.v2", "enterprise.profiles", "group.react_seen", "mediastore.list", "mediastore.preview", "message.effects", "message.giphy.cates", "message.giphy.gifs",
+      "message.renewlink", "message.sticker.personalized.update", "message.sticker.sticker_detail", "message.sticker.suggestion", "message.sticker.tenor.mapping",
+      "react.gLastSn", "social.friend.verify",
+    ].map((name) => [name, "2027-01-01"]),
+  ),
+};
+/** What it said to those that it refused. */
+const REFUSED: Record<string, string> = {
+  "prodcatalog.catalog.list": "Refused on 2026-12-31 with 113, \"not allowed to use this\", for an account that is no business.",
+  ...Object.fromEntries(["cm.getoldv2", "cm.mget"].map((name) => [name, "Refused on 2027-01-01 with 604 for a group of three."])),
+  ...Object.fromEntries(["media.oneone.list", "media.oneone.preview", "message.sticker.recommended"].map((name) => [name, "HTTP status 404 on 2027-01-01."])),
+  ...Object.fromEntries(["aifeatures.translate.v1.setting", "recentsearch.list"].map((name) => [name, "Answered with 212, \"not found\", on 2027-01-01."])),
+  ...Object.fromEntries(["aifeatures.translate.v1.auto", "aifeatures.translate.v1.suggest", "message.fetchImportant"].map((name) => [name, "Refused on 2027-01-01 with 114 in every form that was tried."])),
+  "aifeatures.translate.v1.setting.post": "Refused on 2027-01-01 with 111 in every form that was tried.",
+};
+
 rmSync("contract/client", { recursive: true, force: true });
 let count = 0;
 for (const [service, entries] of Object.entries(all)) {
@@ -172,12 +197,13 @@ for (const [service, entries] of Object.entries(all)) {
     // One address may be asked and changed.
     const twice = entries.some((other) => other[1] === path && other[0] !== method) && method === "POST";
     const name = nameOf(path) + (twice ? ".post" : "");
-    const { notes = [], ...flags } = more;
+    const { notes = [], answer, ...flags } = more;
     const sample = {
       what,
-      seen: null,
+      seen: TRIED[name] ?? null,
       request: { method, service, path, params, ...flags },
-      notes: ["Read in the official client for computers on 2026-12-31. Not tried.", ...notes],
+      ...(answer !== undefined && { response: answer }),
+      notes: [`Read in the official client for computers on 2026-12-31.${TRIED[name] || REFUSED[name] ? "" : " Not tried."}`, ...(REFUSED[name] ? [REFUSED[name]] : []), ...notes],
     };
     writeFileSync(`contract/client/${service}/${name}.json`, `${JSON.stringify(sample, null, 2)}\n`);
     count++;

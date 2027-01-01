@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { type Core, ask, askIn, check, named } from "../core.ts";
 import { takeApart } from "../crypto/attached.ts";
 import { ZaloError, invalid } from "../errors.ts";
-import { type Loose, bare, idOf, numberOf, textOf, unfold } from "../json.ts";
+import { type Loose, bare, idOf, listOf, numberOf, textOf, unfold } from "../json.ts";
 import type { Content, ContentOf, Mention, Message, MessageRef, Sticker, Style, Thread } from "../model.ts";
 import type { EndpointName } from "../net/caller.ts";
 import { EVERYONE, TYPE_NAMES, kindNumber, stickerUrl } from "../realtime/content.ts";
@@ -35,6 +35,13 @@ export interface LinkPreview {
   description: string;
   site: string;
   thumb: string;
+}
+
+/** `error` is there if it was not passed on, or may not have been. */
+export interface Forwarded {
+  thread: Thread;
+  sent?: Sent;
+  error?: unknown;
 }
 
 /** A message on its way out. */
@@ -170,6 +177,48 @@ export class Messages {
     return this.#post(thread, content, options);
   }
 
+  /**
+   * The same for many conversations, in the order of `threads`. Plain texts go out together, other kinds one after the
+   * other. One that fails does not keep the others.
+   */
+  async forwardToAll(message: Message, threads: Thread[], options: SendOptions = {}): Promise<Forwarded[]> {
+    threads.forEach(check);
+    const { content } = message;
+    // The service takes nothing else for several at once.
+    const text = content.kind === "text" && content.styles.length === 0 ? content.text : "";
+    const together = text ? threads.filter((thread) => !this.sealer?.isSealed(thread)) : [];
+    const found = new Map<Thread, Forwarded>();
+    for (const type of ["user", "group"] as const) {
+      const all = together.filter((thread) => thread.type === type);
+      for (let from = 0; from < all.length; from += AT_ONCE) {
+        for (const result of await this.#forwardTogether(all.slice(from, from + AT_ONCE), text, options.lifetimeMs ?? 0)) found.set(result.thread, result);
+      }
+    }
+    for (const thread of threads) {
+      if (!found.has(thread)) found.set(thread, await this.forward(message, thread, options).then((sent) => ({ thread, sent }), (error) => ({ thread, error })));
+    }
+    return threads.map((thread) => found.get(thread)!);
+  }
+
+  async #forwardTogether(threads: Thread[], text: string, ttl: number): Promise<Forwarded[]> {
+    const isGroup = threads[0]!.type === "group";
+    const wanted = threads.map((thread) => ({ thread, clientId: String(this.#core.session.nextClientId()) }));
+    const about = { msgType: "1", msgInfo: JSON.stringify({ message: text }), totalIds: wanted.length, ttl };
+    try {
+      const answer = await (isGroup
+        ? ask(this.#core, "group.mforward", { ...about, grids: wanted.map(({ thread, clientId }) => ({ clientId, grid: thread.id, ttl })) })
+        : ask(this.#core, "message.mforward", { ...about, toIds: wanted.map(({ thread, clientId }) => ({ clientId, toUid: thread.id, ttl })) }));
+      const ids = new Map(listOf(answer?.success).map((one) => [idOf(one?.clientId), idOf(one?.msgId) ?? ""]));
+      return wanted.map(({ thread, clientId }) => {
+        const id = ids.get(clientId);
+        return id === undefined ? { thread, error: new ZaloError("rejected", "the service did not pass it on") } : { thread, sent: { id, clientId, thread } };
+      });
+    } catch (error) {
+      // It may have arrived with some of them, so nothing is sent once more.
+      return threads.map((thread) => ({ thread, error }));
+    }
+  }
+
   /** What a page says about itself. The service visits it, and learns the address. `undefined` if it says nothing. */
   async previewLink(url: string): Promise<LinkPreview | undefined> {
     if (!/^https?:\/\//i.test(url) || !URL.canParse(url)) return undefined;
@@ -199,13 +248,15 @@ export class Messages {
     const { thread, clientId } = message;
     const [toUser, toGroup, params] = this.#request(message);
     const isGroup = thread.type === "group";
+    // A file keeps the number that it was uploaded with.
+    const number = "clientId" in params ? params.clientId : clientId;
     const answer = await askIn(this.#core, thread, toUser, toGroup, {
       ...params,
-      clientId: "clientId" in params ? params.clientId : clientId,
+      clientId: number,
       ttl: message.lifetimeMs || (isGroup && (toGroup === "group.sendmsg" || toGroup === "group.quote") ? undefined : 0),
       ...(isGroup && VISIBLE.has(toGroup) && { visibility: 0 }),
     });
-    return { id: idOf(answer?.msgId) ?? "", clientId: String(clientId), thread };
+    return { id: idOf(answer?.msgId) ?? "", clientId: String(number), thread };
   }
 
   /** The endpoints for a person and for a group, and what goes there. */
@@ -314,6 +365,10 @@ export class Messages {
     messages.forEach(named);
     if (messages.some(({ thread }) => thread.id !== first.thread.id || thread.type !== first.thread.type)) throw invalid("these are of several conversations");
     const msgs = messages.map((message) => ({ cliMsgId: message.clientId, globalMsgId: message.id, ownerId: message.senderId, destId: message.thread.id }));
+    if (this.#isSealed(first)) {
+      await ask(this.#core, "e2ee.pc.message.delete", { toid: first.thread.id, cliMsgId: this.#core.session.nextClientId(), msgs, onlyMe: 1, destType: 3 });
+      return;
+    }
     await askIn(this.#core, first.thread, "message.delete", "group.deletemsg", { cliMsgId: this.#core.session.nextClientId(), msgs, onlyMe: 1 });
   }
 
@@ -324,6 +379,14 @@ export class Messages {
     if (!code) throw invalid(`the service has no reaction ${icon}`);
     const words = JSON.stringify({ rMsg: [{ gMsgID: bare(message.id), cMsgID: bare(message.clientId), msgType: 1 }], rIcon: code[0], rType: code[1], source: 6 });
     await askIn(this.#core, message.thread, "message.reaction", "group.reaction", { react_list: [{ message: words, clientId: this.#core.session.nextClientId() }] });
+  }
+
+  /** Tells that we have seen the reactions to these messages of ours. Never sent by itself. */
+  async markReactionsSeen(thread: Thread, messageIds: string[]): Promise<void> {
+    check(thread);
+    if (messageIds.length === 0) return;
+    const isGroup = thread.type === "group";
+    await ask(this.#core, isGroup ? "group.react_seen" : "message.react_seen", { seenInfos: [{ [isGroup ? "groupId" : "uid"]: thread.id, msgIds: messageIds }] });
   }
 
   /** Tells the others that we have seen everything up to this message of theirs. Never sent by itself. */
@@ -368,14 +431,18 @@ export class Messages {
     return readEntries(data, this.#core.session.uid).flatMap((entry) => (entry.is === "message" ? [entry.message] : []));
   }
 
-  /** Up to where messages were received and seen. */
+  /** Up to where messages were received and seen, as far as the service says it. For groups it has never known anything, so there the list is empty. */
   async status(thread: Thread, messageIds: string[] = []): Promise<{ id: string; delivered: number; seen: number }[]> {
     check(thread);
     const name = thread.type === "group" ? "group.getStatusMsg" : "message.getStatusMsg";
     const param = JSON.stringify({ data: [{ ...(thread.type === "group" && { ids: messageIds }), tId: thread.id }] });
     const answer = unfold((await ask(this.#core, name, { param }))?.data);
     const infos = answer?.data?.statusInfos ?? [];
-    return infos.flatMap((info: Loose) => (info.ids ?? []).map((one: Loose) => ({ id: idOf(one.id) ?? "", delivered: numberOf(one.deliver) ?? 0, seen: numberOf(one.seen) ?? 0 })));
+    return infos.flatMap((info: Loose) => (info.ids ?? []).flatMap((one: Loose) => {
+      const id = idOf(one.id) ?? "";
+      // Stands for a message of which it knows nothing.
+      return id === "-1" ? [] : [{ id, delivered: Math.max(0, numberOf(one.deliver) ?? 0), seen: Math.max(0, numberOf(one.seen) ?? 0) }];
+    }));
   }
 
   /** Has the service translate a text into `vi`, `en`, `ko`, `zh-hans` or `zh-hant`. */
@@ -392,6 +459,9 @@ export class Messages {
     return translated;
   }
 }
+
+/** To so many conversations with one request. */
+const AT_ONCE = 20;
 
 /** These endpoints for groups want it. */
 const VISIBLE = new Set<EndpointName>(["group.sendmsg", "group.quote", "group.mention", "group.gif", "group.forward"]);

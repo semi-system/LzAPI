@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { Zalo, type ZaloError } from "../../src/index.ts";
+import { Session } from "../../src/net/session.ts";
 import { at, next, signIn } from "./client.ts";
 import { FakeServer } from "./server.ts";
 
@@ -30,6 +31,22 @@ test("a QR code", async (context) => {
   assert.equal((await server.do("requests")).at(-1).device, "7");
   await server.do("expire", "7");
   await assert.rejects(Zalo.resume(zalo.exportSession(), at(server)), fails("session-expired", 600));
+});
+
+test("the profile says the name if the session does not", async (context) => {
+  const server = await FakeServer.start(context);
+  await server.do("add_user", "7", "Tôi", []);
+  await server.do("scan_as", "7");
+  const saved = (await Zalo.loginWithQR({ ...at(server), onCode: () => {} })).exportSession();
+  assert.equal((await server.asked("/api/social/profile/me-v2")).length, 0);
+  // The real service leaves the name out.
+  const refresh = context.mock.method(Session.prototype, "take", function (this: Session, info: any, trusts: any) {
+    refresh.mock.restore();
+    this.take({ ...info, display_name: undefined, account: undefined }, trusts);
+  });
+  const zalo = await Zalo.resume({ ...saved, name: "" }, at(server));
+  assert.equal(zalo.name, "Tôi");
+  assert.equal(zalo.exportSession().name, "Tôi");
 });
 
 test("a code that changes, is declined, or is given up", async (context) => {

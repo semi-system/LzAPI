@@ -1,6 +1,6 @@
 {
   "what": "Up to where we have seen reactions",
-  "seen": null,
+  "seen": "2027-01-01",
   "request": {
     "method": "GET",
     "service": "reaction",
@@ -15,6 +15,6 @@
     }
   },
   "notes": [
-    "Read in the official client for computers on 2026-12-31. Not tried."
+    "Read in the official client for computers on 2026-12-31."
   ]
 }

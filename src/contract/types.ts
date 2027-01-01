@@ -5155,9 +5155,9 @@ export interface Endpoints {
   /**
    * The devices on which the account is signed in. `GET /api/devices/linked`
    *
-   * Read in the official client for computers on 2026-12-31. Not tried.
+   * Read in the official client for computers on 2026-12-31.
    *
-   * @experimental Never seen working with the real service.
+   * Seen working on 2026-12-31.
    */
   "devices.linked": {
     params: {
@@ -5169,7 +5169,9 @@ export interface Endpoints {
   /**
    * Translates several messages at once. `POST /api/aifeatures/translate/v1/auto`
    *
-   * Read in the official client for computers on 2026-12-31. Not tried.
+   * Read in the official client for computers on 2026-12-31.
+   *
+   * Refused on 2027-01-01 with 114 in every form that was tried.
    *
    * At most 50. The result comes over the socket as `translate_incoming_resp`.
    *
@@ -5196,7 +5198,9 @@ export interface Endpoints {
   /**
    * Which conversations are translated by themselves. `GET /api/aifeatures/translate/v1/setting`
    *
-   * Read in the official client for computers on 2026-12-31. Not tried.
+   * Read in the official client for computers on 2026-12-31.
+   *
+   * Answered with 212, "not found", on 2027-01-01.
    *
    * @experimental Never seen working with the real service.
    */
@@ -5208,7 +5212,9 @@ export interface Endpoints {
   /**
    * Changes whether a conversation is translated by itself. `POST /api/aifeatures/translate/v1/setting`
    *
-   * Read in the official client for computers on 2026-12-31. Not tried.
+   * Read in the official client for computers on 2026-12-31.
+   *
+   * Refused on 2027-01-01 with 111 in every form that was tried.
    *
    * `type` is 1 for a group.
    *
@@ -5229,7 +5235,9 @@ export interface Endpoints {
   /**
    * Asks whether a text is worth translating. `POST /api/aifeatures/translate/v1/suggest`
    *
-   * Read in the official client for computers on 2026-12-31. Not tried.
+   * Read in the official client for computers on 2026-12-31.
+   *
+   * Refused on 2027-01-01 with 114 in every form that was tried.
    *
    * The result comes over the socket as `suggest_translate_resp`.
    *
@@ -5252,9 +5260,9 @@ export interface Endpoints {
   /**
    * The names that we gave to friends, in pages. `GET /api/alias/list/v2`
    *
-   * Read in the official client for computers on 2026-12-31. Not tried.
+   * Read in the official client for computers on 2026-12-31.
    *
-   * @experimental Never seen working with the real service.
+   * Seen working on 2027-01-01.
    */
   "alias.list.v2": {
     params: {
@@ -5330,11 +5338,11 @@ export interface Endpoints {
   /**
    * The automatic answers of a business. `GET /api/autoreply/list`
    *
-   * Read in the official client for computers on 2026-12-31. Not tried.
+   * Read in the official client for computers on 2026-12-31.
    *
    * The answer has `item`, a list, and `version`.
    *
-   * @experimental Never seen working with the real service.
+   * Seen working on 2026-12-31.
    */
   "autoreply.list": {
     params: {
@@ -5404,7 +5412,9 @@ export interface Endpoints {
   /**
    * The catalogues of a business. `POST /api/prodcatalog/catalog/list`
    *
-   * Read in the official client for computers on 2026-12-31. Not tried.
+   * Read in the official client for computers on 2026-12-31.
+   *
+   * Refused on 2026-12-31 with 113, "not allowed to use this", for an account that is no business.
    *
    * Pages count from 0. The answer has `items`, `has_more` and `version`.
    *
@@ -5623,7 +5633,9 @@ export interface Endpoints {
   /**
    * Messages that were marked as important. `GET /api/message/fetchImportant`
    *
-   * Read in the official client for computers on 2026-12-31. Not tried.
+   * Read in the official client for computers on 2026-12-31.
+   *
+   * Refused on 2027-01-01 with 114 in every form that was tried.
    *
    * One of `newestId` and `lastId` has to be there. A trial without them on 2026-12-28 was refused with 114.
    *
@@ -5773,11 +5785,15 @@ export interface Endpoints {
   /**
    * Asks for a new address of a file whose old one has run out. `POST /api/message/renewlink`
    *
-   * Read in the official client for computers on 2026-12-31. Not tried.
+   * Read in the official client for computers on 2026-12-31.
    *
-   * `msgInfo` is JSON as text with the old addresses, `isE2EE` and `isOriginal`.
+   * `msgInfo` is JSON as text with the old addresses (`hdUrl`, `thumbUrl`, `oriUrl`, `normalUrl`), `isE2EE` and `isOriginal`.
    *
-   * @experimental Never seen working with the real service.
+   * The new addresses come over the socket: `act_type` `photo`, `act` `renew_link`, and `data` with a list of `{hd, normal, img, thumb, org, destId, destType, expiredTime, errorCode}`.
+   *
+   * `msgType` 2 is a picture. Files (7) were refused with 204, and everything else with 114.
+   *
+   * Seen working on 2027-01-01.
    */
   "message.renewlink": {
     params: {
@@ -5788,7 +5804,9 @@ export interface Endpoints {
       imei?: string;
       isGroup: number;
     };
-    answer: unknown;
+    answer: {
+      async?: boolean;
+    };
   };
 
   /**
@@ -6029,7 +6047,9 @@ export interface Endpoints {
   /**
    * Older messages of a group from the cloud. `GET /api/cm/getoldv2`
    *
-   * Read in the official client for computers on 2026-12-31. Not tried.
+   * Read in the official client for computers on 2026-12-31.
+   *
+   * Refused on 2027-01-01 with 604 for a group of three.
    *
    * `cm.getrecentv2` was refused with 604 for the groups that were tried.
    *
@@ -6050,7 +6070,9 @@ export interface Endpoints {
   /**
    * The latest messages of several groups. `GET /api/cm/mget`
    *
-   * Read in the official client for computers on 2026-12-31. Not tried.
+   * Read in the official client for computers on 2026-12-31.
+   *
+   * Refused on 2027-01-01 with 604 for a group of three.
    *
    * @experimental Never seen working with the real service.
    */
@@ -6171,28 +6193,60 @@ export interface Endpoints {
   /**
    * Pictures, files and links that were sent to a group. `GET /api/mediastore/list`
    *
-   * Read in the official client for computers on 2026-12-31. Not tried.
+   * Read in the official client for computers on 2026-12-31.
    *
-   * @experimental Never seen working with the real service.
+   * `media_type` is `file`, `link` or `media`. Numbers and other words are refused with 114.
+   *
+   * The next page wants the `last_id` of the answer. Links have a `title` and no `file_name`.
+   *
+   * A picture that had just been sent was not in `media`; why is not known.
+   *
+   * Seen working on 2027-01-01.
    */
   "mediastore.list": {
     params: {
-      media_type: number;
+      media_type: string;
       group_id: string;
       imei?: string;
       limit?: number;
       last_id?: string;
       lastFetchId?: number;
     };
-    answer: unknown;
+    answer: {
+      items?: {
+        id?: number | string;
+        type?: string;
+        previewThumb?: unknown;
+        checksum?: string;
+        tWidth?: number;
+        tHeight?: number;
+        fType?: number;
+        fdata?: string;
+        src_url?: string;
+        thumb_url?: string;
+        created_time?: number | string;
+        owner_id?: string;
+        group_id?: string;
+        owner_name?: string;
+        global_msg_id?: number | string;
+        client_msg_id?: number | string;
+        file_size?: number;
+        file_name?: string;
+      }[];
+      isLimitPermission?: boolean;
+      last_id?: number | string;
+      has_more?: number;
+    };
   };
 
   /**
    * The latest pictures of a group. `POST /api/mediastore/preview`
    *
-   * Read in the official client for computers on 2026-12-31. Not tried.
+   * Read in the official client for computers on 2026-12-31.
    *
-   * @experimental Never seen working with the real service.
+   * Despite the name, files and links come as well. The answer is a list with the entries of `mediastore.list`.
+   *
+   * Seen working on 2027-01-01.
    */
   "mediastore.preview": {
     params: {
@@ -6214,7 +6268,7 @@ export interface Endpoints {
    */
   "mediastore.remove": {
     params: {
-      media_type: number;
+      media_type: string;
       media_id: string;
       group_id: string;
     };
@@ -6224,7 +6278,9 @@ export interface Endpoints {
   /**
    * Pictures, files and links among one's own notes. `GET /api/media/oneone/list`
    *
-   * Read in the official client for computers on 2026-12-31. Not tried.
+   * Read in the official client for computers on 2026-12-31.
+   *
+   * HTTP status 404 on 2027-01-01.
    *
    * @experimental Never seen working with the real service.
    */
@@ -6240,7 +6296,9 @@ export interface Endpoints {
   /**
    * The latest pictures among one's own notes. `POST /api/media/oneone/preview`
    *
-   * Read in the official client for computers on 2026-12-31. Not tried.
+   * Read in the official client for computers on 2026-12-31.
+   *
+   * HTTP status 404 on 2027-01-01.
    *
    * @experimental Never seen working with the real service.
    */
@@ -6271,9 +6329,9 @@ export interface Endpoints {
   /**
    * Business profiles. `POST /api/enterprise/profiles`
    *
-   * Read in the official client for computers on 2026-12-31. Not tried.
+   * Read in the official client for computers on 2026-12-31.
    *
-   * @experimental Never seen working with the real service.
+   * Seen working on 2027-01-01.
    */
   "enterprise.profiles": {
     params: {
@@ -6301,9 +6359,9 @@ export interface Endpoints {
   /**
    * Which people have changed. `POST /api/social/friend/verify`
    *
-   * Read in the official client for computers on 2026-12-31. Not tried.
+   * Read in the official client for computers on 2026-12-31.
    *
-   * @experimental Never seen working with the real service.
+   * Seen working on 2027-01-01.
    */
   "social.friend.verify": {
     params: {
@@ -6446,9 +6504,9 @@ export interface Endpoints {
   /**
    * Tells that we have seen reactions in a group. `POST /api/group/react_seen`
    *
-   * Read in the official client for computers on 2026-12-31. Not tried.
+   * Read in the official client for computers on 2026-12-31.
    *
-   * @experimental Never seen working with the real service.
+   * Seen working on 2027-01-01.
    */
   "group.react_seen": {
     params: {
@@ -6497,9 +6555,9 @@ export interface Endpoints {
   /**
    * Up to where we have seen reactions. `GET /api/react/gLastSn`
    *
-   * Read in the official client for computers on 2026-12-31. Not tried.
+   * Read in the official client for computers on 2026-12-31.
    *
-   * @experimental Never seen working with the real service.
+   * Seen working on 2027-01-01.
    */
   "react.gLastSn": {
     params: {
@@ -6512,7 +6570,9 @@ export interface Endpoints {
   /**
    * What was searched for lately, on all devices. `GET /api/recentsearch/list`
    *
-   * Read in the official client for computers on 2026-12-31. Not tried.
+   * Read in the official client for computers on 2026-12-31.
+   *
+   * Answered with 212, "not found", on 2027-01-01.
    *
    * @experimental Never seen working with the real service.
    */
@@ -6544,9 +6604,9 @@ export interface Endpoints {
   /**
    * Effects by their ids. `GET /api/message/effects`
    *
-   * Read in the official client for computers on 2026-12-31. Not tried.
+   * Read in the official client for computers on 2026-12-31.
    *
-   * @experimental Never seen working with the real service.
+   * Seen working on 2027-01-01.
    */
   "message.effects": {
     params: {
@@ -6558,24 +6618,38 @@ export interface Endpoints {
   /**
    * Kinds of moving pictures. `GET /api/message/giphy/cates`
    *
-   * Read in the official client for computers on 2026-12-31. Not tried.
+   * Read in the official client for computers on 2026-12-31.
    *
-   * @experimental Never seen working with the real service.
+   * `keywords` are for `message.giphy.search`, and come with many blanks around them.
+   *
+   * Seen working on 2027-01-01.
    */
   "message.giphy.cates": {
     params: {
       offset: number;
       limit: number;
     };
-    answer: unknown;
+    answer: {
+      data_list?: {
+        id?: number;
+        name?: string;
+        enName?: string;
+        icon?: string;
+        type?: number;
+        keywords?: string[];
+      }[];
+      has_more?: number;
+    };
   };
 
   /**
    * Moving pictures of a kind. `GET /api/message/giphy/gifs`
    *
-   * Read in the official client for computers on 2026-12-31. Not tried.
+   * Read in the official client for computers on 2026-12-31.
    *
-   * @experimental Never seen working with the real service.
+   * Only answers for kinds with `type` 2, and with 212 for the others. Entries are those of `message.giphy.search`.
+   *
+   * Seen working on 2027-01-01.
    */
   "message.giphy.gifs": {
     params: {
@@ -6605,9 +6679,9 @@ export interface Endpoints {
   /**
    * Changes which packs the account has. `GET /api/message/sticker/personalized/update`
    *
-   * Read in the official client for computers on 2026-12-31. Not tried.
+   * Read in the official client for computers on 2026-12-31.
    *
-   * @experimental Never seen working with the real service.
+   * Seen working on 2027-01-01.
    */
   "message.sticker.personalized.update": {
     params: {
@@ -6621,7 +6695,9 @@ export interface Endpoints {
   /**
    * Stickers that the service suggests. `GET /api/message/sticker/recommended`
    *
-   * Read in the official client for computers on 2026-12-31. Not tried.
+   * Read in the official client for computers on 2026-12-31.
+   *
+   * HTTP status 404 on 2027-01-01.
    *
    * @experimental Never seen working with the real service.
    */
@@ -6633,25 +6709,34 @@ export interface Endpoints {
   /**
    * Stickers by their ids. `GET /api/message/sticker/sticker_detail`
    *
-   * Read in the official client for computers on 2026-12-31. Not tried.
+   * Read in the official client for computers on 2026-12-31.
    *
-   * The type of `sid` was not seen.
+   * One at a time: a list is refused with 114. Empty for an id that is unknown.
    *
-   * @experimental Never seen working with the real service.
+   * Seen working on 2027-01-01.
    */
   "message.sticker.sticker_detail": {
     params: {
-      sid: number[];
+      sid: number;
     };
-    answer: unknown;
+    answer: {
+      id?: number;
+      cateId?: number;
+      type?: number;
+      text?: string;
+      uri?: string;
+      totalFrames?: number;
+      duration?: number;
+      stickerUrl?: string;
+    };
   };
 
   /**
    * Stickers to greet with. `GET /api/message/sticker/suggestion`
    *
-   * Read in the official client for computers on 2026-12-31. Not tried.
+   * Read in the official client for computers on 2026-12-31.
    *
-   * @experimental Never seen working with the real service.
+   * Seen working on 2027-01-01.
    */
   "message.sticker.suggestion": {
     params: {
@@ -6663,9 +6748,9 @@ export interface Endpoints {
   /**
    * Which stickers belong to which moving pictures. `GET /api/message/sticker/tenor/mapping`
    *
-   * Read in the official client for computers on 2026-12-31. Not tried.
+   * Read in the official client for computers on 2026-12-31.
    *
-   * @experimental Never seen working with the real service.
+   * Seen working on 2027-01-01.
    */
   "message.sticker.tenor.mapping": {
     params: {
@@ -6802,9 +6887,9 @@ export interface Endpoints {
   /**
    * The banks that are known. `GET /api/transfer/conf`
    *
-   * Read in the official client for computers on 2026-12-31. Not tried.
+   * Read in the official client for computers on 2026-12-31.
    *
-   * @experimental Never seen working with the real service.
+   * Seen working on 2026-12-31.
    */
   "transfer.conf": {
     params: Record<string, never>;
@@ -6849,11 +6934,11 @@ export interface Endpoints {
   /**
    * The bank accounts that we have saved. `GET /api/transfer/list`
    *
-   * Read in the official client for computers on 2026-12-31. Not tried.
+   * Read in the official client for computers on 2026-12-31.
    *
    * Pages count from 0.
    *
-   * @experimental Never seen working with the real service.
+   * Seen working on 2026-12-31.
    */
   "transfer.list": {
     params: {

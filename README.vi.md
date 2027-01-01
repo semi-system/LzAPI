@@ -17,7 +17,7 @@ zalo.on("message", async (message) => {
 await zalo.connect();
 ```
 
-> **Thư viện này chưa được thử với máy chủ Zalo thật.** Code viết theo [Semlz](https://github.com/semi-system/semlz), một ứng dụng đang chạy được với Zalo, và đã kiểm tra bằng máy chủ giả của Semlz. Tài liệu của mỗi API ghi rõ Semlz đã thấy API đó chạy thật hay chưa.
+> **Đã thử với Zalo thật ngày 31/12/2026:** đăng nhập bằng mã QR, đọc dữ liệu, gửi mọi loại tin và tệp, bình chọn, ghi chú, nhắc hẹn, ghim và cài đặt. **Chưa thử:** gọi điện, trò chuyện mã hóa, lấy tin cũ từ điện thoại, đăng nhập bằng mật khẩu, thay đổi bạn bè và thành viên nhóm, và phần lớn `business`. Code viết theo [Semlz](https://github.com/semi-system/semlz), một ứng dụng đang chạy được với Zalo, và được kiểm tra bằng máy chủ giả của Semlz. Tài liệu của mỗi API ghi rõ Semlz đã thấy API đó chạy thật hay chưa.
 >
 > Zalo không hỗ trợ các ứng dụng kiểu này. Giao thức có thể đổi bất cứ lúc nào, và **tài khoản có thể bị khóa**. Hãy thử bằng tài khoản mà bạn không tiếc.
 
